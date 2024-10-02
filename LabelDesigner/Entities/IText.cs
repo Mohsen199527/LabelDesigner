@@ -13,6 +13,11 @@ namespace LabelDesigner.Entities
         LineModes LineMode { get; set; }
         float FontSize { get; set; }
         string FontFamily { get; set; }
+        bool Bold { get; set; }
+        bool UnderLine { get; set; }
+        bool Italic { get; set; }
+        Color Color { get; set; }
+        StringAlignment StringAlignment { get; set; }
         bool IsDoubleClickOn(PointF point);
         void UpdateSize();
 
@@ -22,4 +27,6 @@ namespace LabelDesigner.Entities
         SingleLine = 1,
         MultiLine = 2,
     }
+
+
 }

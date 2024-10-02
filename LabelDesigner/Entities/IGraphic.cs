@@ -19,9 +19,8 @@ namespace LabelDesigner.Entities
         Anchor Anchor { get; set; }
         Mode Mode { get; set; }
 
+        EventHandler SelectedItemEvent (object sender, EventArgs e);
         abstract IGraphic GetInstance(PointF point);
-
-        //opitional
         IGraphic BindEvent(EventHandler<PointF> handler) {return this;}
     }
 

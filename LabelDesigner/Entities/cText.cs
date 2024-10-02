@@ -204,10 +204,10 @@ namespace LabelDesigner.Entities
                 g.DrawString(Text, new Font(FontFamily, FontSize, FontStyle.Bold), brush,
                   LeftTopPoint);
 
-                g.DrawLine(new Pen(new SolidBrush(Color.Black), 1f), ltp, rtp);
-                g.DrawLine(new Pen(new SolidBrush(Color.Red), 1f), rtp, rbp);
-                g.DrawLine(new Pen(new SolidBrush(Color.Black), 1f), rbp, lbp);
-                g.DrawLine(new Pen(new SolidBrush(Color.Red), 1f), lbp, ltp);
+                //g.DrawLine(new Pen(new SolidBrush(Color.Black), 1f), ltp, rtp);
+                //g.DrawLine(new Pen(new SolidBrush(Color.Red), 1f), rtp, rbp);
+                //g.DrawLine(new Pen(new SolidBrush(Color.Black), 1f), rbp, lbp);
+                //g.DrawLine(new Pen(new SolidBrush(Color.Red), 1f), lbp, ltp);
 
                 //g.DrawLine(new Pen(new SolidBrush(Color.Black), 1f), LeftTopPoint, RightTopPoint);
                 //g.DrawLine(new Pen(new SolidBrush(Color.Red), 1f), RightTopPoint, RightBottomPoint);

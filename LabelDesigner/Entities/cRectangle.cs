@@ -17,12 +17,9 @@ namespace LabelDesigner.Entities
         IGraphic,
         IHandles
     {
-        //private float width = 0;
-        //private float height = 0;
         private bool isSelected;
         private PointF startPoint;
         private PointF previusPoint;
-
         private PointF leftBottomPoint;
         private PointF rightTopPoint;
         private PointF rightBottomPoint;

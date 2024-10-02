@@ -30,15 +30,15 @@
         {
             components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Main_frm));
-            DevExpress.XtraBars.Ribbon.GalleryItemGroup galleryItemGroup1 = new DevExpress.XtraBars.Ribbon.GalleryItemGroup();
-            DevExpress.XtraBars.Ribbon.GalleryItem galleryItem1 = new DevExpress.XtraBars.Ribbon.GalleryItem();
-            DevExpress.XtraBars.Ribbon.GalleryItem galleryItem2 = new DevExpress.XtraBars.Ribbon.GalleryItem();
-            DevExpress.XtraBars.Ribbon.GalleryItem galleryItem3 = new DevExpress.XtraBars.Ribbon.GalleryItem();
-            DevExpress.XtraBars.Ribbon.GalleryItemGroup galleryItemGroup2 = new DevExpress.XtraBars.Ribbon.GalleryItemGroup();
-            DevExpress.XtraBars.Ribbon.GalleryItem galleryItem4 = new DevExpress.XtraBars.Ribbon.GalleryItem();
-            DevExpress.XtraBars.Ribbon.GalleryItem galleryItem5 = new DevExpress.XtraBars.Ribbon.GalleryItem();
-            DevExpress.XtraBars.Ribbon.GalleryItem galleryItem6 = new DevExpress.XtraBars.Ribbon.GalleryItem();
-            DevExpress.XtraBars.Ribbon.ReduceOperation reduceOperation1 = new DevExpress.XtraBars.Ribbon.ReduceOperation();
+            DevExpress.XtraBars.Ribbon.GalleryItemGroup galleryItemGroup3 = new DevExpress.XtraBars.Ribbon.GalleryItemGroup();
+            DevExpress.XtraBars.Ribbon.GalleryItem galleryItem7 = new DevExpress.XtraBars.Ribbon.GalleryItem();
+            DevExpress.XtraBars.Ribbon.GalleryItem galleryItem8 = new DevExpress.XtraBars.Ribbon.GalleryItem();
+            DevExpress.XtraBars.Ribbon.GalleryItem galleryItem9 = new DevExpress.XtraBars.Ribbon.GalleryItem();
+            DevExpress.XtraBars.Ribbon.GalleryItemGroup galleryItemGroup4 = new DevExpress.XtraBars.Ribbon.GalleryItemGroup();
+            DevExpress.XtraBars.Ribbon.GalleryItem galleryItem10 = new DevExpress.XtraBars.Ribbon.GalleryItem();
+            DevExpress.XtraBars.Ribbon.GalleryItem galleryItem11 = new DevExpress.XtraBars.Ribbon.GalleryItem();
+            DevExpress.XtraBars.Ribbon.GalleryItem galleryItem12 = new DevExpress.XtraBars.Ribbon.GalleryItem();
+            DevExpress.XtraBars.Ribbon.ReduceOperation reduceOperation2 = new DevExpress.XtraBars.Ribbon.ReduceOperation();
             ribbon = new DevExpress.XtraBars.Ribbon.RibbonControl();
             applicationMenu1 = new DevExpress.XtraBars.Ribbon.ApplicationMenu(components);
             barButtonItem4 = new DevExpress.XtraBars.BarButtonItem();
@@ -88,6 +88,15 @@
             btnText = new DevExpress.XtraBars.BarButtonItem();
             lblMouseLocation = new DevExpress.XtraBars.BarStaticItem();
             btnBarCode = new DevExpress.XtraBars.BarButtonItem();
+            chkBold = new DevExpress.XtraBars.BarCheckItem();
+            barCheckItem1 = new DevExpress.XtraBars.BarCheckItem();
+            barCheckItem2 = new DevExpress.XtraBars.BarCheckItem();
+            barButtonItem13 = new DevExpress.XtraBars.BarButtonItem();
+            barButtonItem21 = new DevExpress.XtraBars.BarButtonItem();
+            chkLeftAlign = new DevExpress.XtraBars.BarCheckItem();
+            chkCenterAlign = new DevExpress.XtraBars.BarCheckItem();
+            chkRightAlign = new DevExpress.XtraBars.BarCheckItem();
+            chkJustifyAlign = new DevExpress.XtraBars.BarCheckItem();
             ribbonPage1 = new DevExpress.XtraBars.Ribbon.RibbonPage();
             ribbonPageGroup4 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             ribbonPageGroup1 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
@@ -103,7 +112,7 @@
             repositoryItemColorPickEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemColorPickEdit();
             ribbonStatusBar = new DevExpress.XtraBars.Ribbon.RibbonStatusBar();
             Bord = new DevExpress.XtraEditors.PanelControl();
-            chkBold = new DevExpress.XtraBars.BarCheckItem();
+            barToggleSwitchItem1 = new DevExpress.XtraBars.BarToggleSwitchItem();
             ((System.ComponentModel.ISupportInitialize)ribbon).BeginInit();
             ((System.ComponentModel.ISupportInitialize)applicationMenu1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemFontEdit1).BeginInit();
@@ -128,15 +137,15 @@
             ribbon.ApplicationButtonDropDownControl = applicationMenu1;
             ribbon.ApplicationButtonImageOptions.Image = (Image)resources.GetObject("ribbon.ApplicationButtonImageOptions.Image");
             ribbon.ExpandCollapseItem.Id = 0;
-            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbon.ExpandCollapseItem, ribbon.SearchEditItem, barButtonItem1, barButtonItem2, barButtonItem3, barButtonItem4, barButtonItem5, barButtonItem6, barButtonItem7, barButtonItem8, barSubItem1, barButtonItem9, barButtonItem10, barButtonItem11, barButtonItem12, barButtonGroup1, barButtonGroup2, btnBoldTextStyle, barButtonItem14, barButtonItem15, cbFont, barEditItem1, barEditItem2, barButtonItem16, barButtonItem17, barButtonItem18, barButtonItem19, btnLine, btnRectangle, barButtonItem22, ribbonGalleryBarItem1, btnFit, trkZoom, lkpPrinters, barEditItem3, barButtonItem20, btnPrint, barButtonItem23, barButtonItem24, btnText, lblMouseLocation, btnBarCode, chkBold });
+            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbon.ExpandCollapseItem, ribbon.SearchEditItem, barButtonItem1, barButtonItem2, barButtonItem3, barButtonItem4, barButtonItem5, barButtonItem6, barButtonItem7, barButtonItem8, barSubItem1, barButtonItem9, barButtonItem10, barButtonItem11, barButtonItem12, barButtonGroup1, barButtonGroup2, btnBoldTextStyle, barButtonItem14, barButtonItem15, cbFont, barEditItem1, barEditItem2, barButtonItem16, barButtonItem17, barButtonItem18, barButtonItem19, btnLine, btnRectangle, barButtonItem22, ribbonGalleryBarItem1, btnFit, trkZoom, lkpPrinters, barEditItem3, barButtonItem20, btnPrint, barButtonItem23, barButtonItem24, btnText, lblMouseLocation, btnBarCode, chkBold, barCheckItem1, barCheckItem2, barButtonItem13, barButtonItem21, chkLeftAlign, chkCenterAlign, chkRightAlign, chkJustifyAlign, barToggleSwitchItem1 });
             ribbon.Location = new Point(0, 0);
-            ribbon.MaxItemId = 57;
+            ribbon.MaxItemId = 66;
             ribbon.Name = "ribbon";
             ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPage1, ribbonPage2 });
             ribbon.PopupShowMode = DevExpress.XtraBars.PopupShowMode.Inplace;
             ribbon.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { repositoryItemLookUpEdit1, repositoryItemFontEdit1, repositoryItemComboBox1, repositoryItemDisplayFormat1, repositoryItemFontStyle1, repositoryItemLineSpacing1, repositoryItemHeightType1, repositoryItemColorEdit1, repositoryItemColorPickEdit1, repositoryItemZoomTrackBar1, repositoryItemLookUpEdit2, cbPrinters });
             ribbon.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonControlStyle.Office2007;
-            ribbon.Size = new Size(1116, 177);
+            ribbon.Size = new Size(1116, 173);
             ribbon.StatusBar = ribbonStatusBar;
             // 
             // applicationMenu1
@@ -368,15 +377,15 @@
             // 
             // 
             // 
-            galleryItemGroup1.Caption = "Group1";
-            galleryItem1.Caption = "Item1";
-            galleryItem1.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("resource.SvgImage");
-            galleryItem2.Caption = "Item2";
-            galleryItem2.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("resource.SvgImage1");
-            galleryItem3.Caption = "Item3";
-            galleryItem3.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("resource.SvgImage2");
-            galleryItemGroup1.Items.AddRange(new DevExpress.XtraBars.Ribbon.GalleryItem[] { galleryItem1, galleryItem2, galleryItem3 });
-            ribbonGalleryBarItem1.Gallery.Groups.AddRange(new DevExpress.XtraBars.Ribbon.GalleryItemGroup[] { galleryItemGroup1 });
+            galleryItemGroup3.Caption = "Group1";
+            galleryItem7.Caption = "Item1";
+            galleryItem7.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("resource.SvgImage");
+            galleryItem8.Caption = "Item2";
+            galleryItem8.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("resource.SvgImage1");
+            galleryItem9.Caption = "Item3";
+            galleryItem9.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("resource.SvgImage2");
+            galleryItemGroup3.Items.AddRange(new DevExpress.XtraBars.Ribbon.GalleryItem[] { galleryItem7, galleryItem8, galleryItem9 });
+            ribbonGalleryBarItem1.Gallery.Groups.AddRange(new DevExpress.XtraBars.Ribbon.GalleryItemGroup[] { galleryItemGroup3 });
             ribbonGalleryBarItem1.Gallery.ImageSize = new Size(150, 0);
             ribbonGalleryBarItem1.Gallery.ItemSize = new Size(100, 70);
             ribbonGalleryBarItem1.Gallery.OptionsImageLoad.AnimationType = DevExpress.Utils.ImageContentAnimationType.Slide;
@@ -390,15 +399,15 @@
             // 
             // 
             // 
-            galleryItemGroup2.Caption = "Group1";
-            galleryItem4.Caption = "Item1";
-            galleryItem4.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("resource.SvgImage3");
-            galleryItem5.Caption = "Item2";
-            galleryItem5.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("resource.SvgImage4");
-            galleryItem6.Caption = "Item3";
-            galleryItem6.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("resource.SvgImage5");
-            galleryItemGroup2.Items.AddRange(new DevExpress.XtraBars.Ribbon.GalleryItem[] { galleryItem4, galleryItem5, galleryItem6 });
-            galleryDropDown1.Gallery.Groups.AddRange(new DevExpress.XtraBars.Ribbon.GalleryItemGroup[] { galleryItemGroup2 });
+            galleryItemGroup4.Caption = "Group1";
+            galleryItem10.Caption = "Item1";
+            galleryItem10.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("resource.SvgImage3");
+            galleryItem11.Caption = "Item2";
+            galleryItem11.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("resource.SvgImage4");
+            galleryItem12.Caption = "Item3";
+            galleryItem12.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("resource.SvgImage5");
+            galleryItemGroup4.Items.AddRange(new DevExpress.XtraBars.Ribbon.GalleryItem[] { galleryItem10, galleryItem11, galleryItem12 });
+            galleryDropDown1.Gallery.Groups.AddRange(new DevExpress.XtraBars.Ribbon.GalleryItemGroup[] { galleryItemGroup4 });
             galleryDropDown1.MenuDrawMode = DevExpress.XtraBars.MenuDrawMode.LargeImagesTextDescription;
             galleryDropDown1.Name = "galleryDropDown1";
             galleryDropDown1.Ribbon = ribbon;
@@ -486,39 +495,99 @@
             btnBarCode.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("btnBarCode.ImageOptions.SvgImage");
             btnBarCode.Name = "btnBarCode";
             // 
+            // chkBold
+            // 
+            chkBold.Id = 56;
+            chkBold.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("chkBold.ImageOptions.SvgImage");
+            chkBold.Name = "chkBold";
+            // 
+            // barCheckItem1
+            // 
+            barCheckItem1.Id = 57;
+            barCheckItem1.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("barCheckItem1.ImageOptions.SvgImage");
+            barCheckItem1.Name = "barCheckItem1";
+            // 
+            // barCheckItem2
+            // 
+            barCheckItem2.Id = 58;
+            barCheckItem2.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("barCheckItem2.ImageOptions.SvgImage");
+            barCheckItem2.Name = "barCheckItem2";
+            // 
+            // barButtonItem13
+            // 
+            barButtonItem13.Id = 59;
+            barButtonItem13.ImageOptions.Image = (Image)resources.GetObject("barButtonItem13.ImageOptions.Image");
+            barButtonItem13.ImageOptions.LargeImage = (Image)resources.GetObject("barButtonItem13.ImageOptions.LargeImage");
+            barButtonItem13.Name = "barButtonItem13";
+            // 
+            // barButtonItem21
+            // 
+            barButtonItem21.Id = 60;
+            barButtonItem21.ImageOptions.Image = (Image)resources.GetObject("barButtonItem21.ImageOptions.Image");
+            barButtonItem21.ImageOptions.LargeImage = (Image)resources.GetObject("barButtonItem21.ImageOptions.LargeImage");
+            barButtonItem21.Name = "barButtonItem21";
+            // 
+            // chkLeftAlign
+            // 
+            chkLeftAlign.Id = 61;
+            chkLeftAlign.ImageOptions.Image = (Image)resources.GetObject("barCheckItem3.ImageOptions.Image");
+            chkLeftAlign.ImageOptions.LargeImage = (Image)resources.GetObject("barCheckItem3.ImageOptions.LargeImage");
+            chkLeftAlign.Name = "chkLeftAlign";
+            // 
+            // chkCenterAlign
+            // 
+            chkCenterAlign.Id = 62;
+            chkCenterAlign.ImageOptions.Image = (Image)resources.GetObject("barCheckItem4.ImageOptions.Image");
+            chkCenterAlign.ImageOptions.LargeImage = (Image)resources.GetObject("barCheckItem4.ImageOptions.LargeImage");
+            chkCenterAlign.Name = "chkCenterAlign";
+            // 
+            // chkRightAlign
+            // 
+            chkRightAlign.Id = 63;
+            chkRightAlign.ImageOptions.Image = (Image)resources.GetObject("barCheckItem5.ImageOptions.Image");
+            chkRightAlign.ImageOptions.LargeImage = (Image)resources.GetObject("barCheckItem5.ImageOptions.LargeImage");
+            chkRightAlign.Name = "chkRightAlign";
+            // 
+            // chkJustifyAlign
+            // 
+            chkJustifyAlign.Id = 64;
+            chkJustifyAlign.ImageOptions.Image = (Image)resources.GetObject("barCheckItem6.ImageOptions.Image");
+            chkJustifyAlign.ImageOptions.LargeImage = (Image)resources.GetObject("barCheckItem6.ImageOptions.LargeImage");
+            chkJustifyAlign.Name = "chkJustifyAlign";
+            // 
             // ribbonPage1
             // 
             ribbonPage1.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { ribbonPageGroup4, ribbonPageGroup1, ribbonPageGroup3, ribbonPageGroup5 });
             ribbonPage1.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("ribbonPage1.ImageOptions.SvgImage");
             ribbonPage1.Name = "ribbonPage1";
-            reduceOperation1.Behavior = DevExpress.XtraBars.Ribbon.ReduceOperationBehavior.Single;
-            reduceOperation1.GroupName = null;
-            reduceOperation1.ItemLinkIndex = 0;
-            reduceOperation1.ItemLinksCount = 0;
-            reduceOperation1.Operation = DevExpress.XtraBars.Ribbon.ReduceOperationType.LargeButtons;
-            ribbonPage1.ReduceOperations.Add(reduceOperation1);
+            reduceOperation2.Behavior = DevExpress.XtraBars.Ribbon.ReduceOperationBehavior.Single;
+            reduceOperation2.GroupName = null;
+            reduceOperation2.ItemLinkIndex = 0;
+            reduceOperation2.ItemLinksCount = 0;
+            reduceOperation2.Operation = DevExpress.XtraBars.Ribbon.ReduceOperationType.LargeButtons;
+            ribbonPage1.ReduceOperations.Add(reduceOperation2);
             ribbonPage1.Text = "الرئيسية";
             // 
             // ribbonPageGroup4
             // 
             ribbonPageGroup4.CaptionButtonVisible = DevExpress.Utils.DefaultBoolean.False;
             ribbonPageGroup4.ItemLinks.Add(barButtonGroup1);
-            ribbonPageGroup4.ItemLinks.Add(btnBoldTextStyle);
-            ribbonPageGroup4.ItemLinks.Add(barButtonItem14);
-            ribbonPageGroup4.ItemLinks.Add(barButtonItem15);
-            ribbonPageGroup4.ItemLinks.Add(barButtonGroup2);
+            ribbonPageGroup4.ItemLinks.Add(chkBold);
+            ribbonPageGroup4.ItemLinks.Add(barCheckItem1);
+            ribbonPageGroup4.ItemLinks.Add(barCheckItem2);
             ribbonPageGroup4.ItemLinks.Add(cbFont);
             ribbonPageGroup4.ItemLinks.Add(barEditItem2);
-            ribbonPageGroup4.ItemLinks.Add(chkBold);
+            ribbonPageGroup4.ItemLinks.Add(barButtonItem13);
+            ribbonPageGroup4.ItemLinks.Add(barButtonItem21);
             ribbonPageGroup4.Name = "ribbonPageGroup4";
             ribbonPageGroup4.Text = "خطوط";
             // 
             // ribbonPageGroup1
             // 
-            ribbonPageGroup1.ItemLinks.Add(barButtonItem18);
-            ribbonPageGroup1.ItemLinks.Add(barButtonItem19);
-            ribbonPageGroup1.ItemLinks.Add(barButtonItem17);
-            ribbonPageGroup1.ItemLinks.Add(barButtonItem16);
+            ribbonPageGroup1.ItemLinks.Add(chkLeftAlign);
+            ribbonPageGroup1.ItemLinks.Add(chkCenterAlign);
+            ribbonPageGroup1.ItemLinks.Add(chkRightAlign);
+            ribbonPageGroup1.ItemLinks.Add(chkJustifyAlign);
             ribbonPageGroup1.Name = "ribbonPageGroup1";
             ribbonPageGroup1.Text = "الفقرة";
             // 
@@ -608,18 +677,21 @@
             // 
             // Bord
             // 
+            Bord.Appearance.BackColor = Color.White;
+            Bord.Appearance.Options.UseBackColor = true;
             Bord.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            Bord.BorderStyle = DevExpress.XtraEditors.Controls.BorderStyles.NoBorder;
             Bord.Dock = DockStyle.Fill;
-            Bord.Location = new Point(0, 177);
+            Bord.Location = new Point(0, 173);
             Bord.Name = "Bord";
-            Bord.Size = new Size(1116, 467);
+            Bord.Size = new Size(1116, 471);
             Bord.TabIndex = 2;
             // 
-            // chkBold
+            // barToggleSwitchItem1
             // 
-            chkBold.Id = 56;
-            chkBold.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("barCheckItem1.ImageOptions.SvgImage");
-            chkBold.Name = "chkBold";
+            barToggleSwitchItem1.Caption = "barToggleSwitchItem1";
+            barToggleSwitchItem1.Id = 65;
+            barToggleSwitchItem1.Name = "barToggleSwitchItem1";
             // 
             // Main_frm
             // 
@@ -632,6 +704,7 @@
             Name = "Main_frm";
             Ribbon = ribbon;
             StatusBar = ribbonStatusBar;
+            SurfaceMaterial = DevExpress.XtraEditors.SurfaceMaterial.Acrylic;
             Text = "مصمم الباركود";
             ((System.ComponentModel.ISupportInitialize)ribbon).EndInit();
             ((System.ComponentModel.ISupportInitialize)applicationMenu1).EndInit();
@@ -720,5 +793,14 @@
         private DevExpress.XtraBars.BarStaticItem lblMouseLocation;
         private DevExpress.XtraBars.BarButtonItem btnBarCode;
         private DevExpress.XtraBars.BarCheckItem chkBold;
+        private DevExpress.XtraBars.BarCheckItem barCheckItem1;
+        private DevExpress.XtraBars.BarCheckItem barCheckItem2;
+        private DevExpress.XtraBars.BarButtonItem barButtonItem13;
+        private DevExpress.XtraBars.BarButtonItem barButtonItem21;
+        private DevExpress.XtraBars.BarCheckItem chkLeftAlign;
+        private DevExpress.XtraBars.BarCheckItem chkCenterAlign;
+        private DevExpress.XtraBars.BarCheckItem chkRightAlign;
+        private DevExpress.XtraBars.BarCheckItem chkJustifyAlign;
+        private DevExpress.XtraBars.BarToggleSwitchItem barToggleSwitchItem1;
     }
 }
