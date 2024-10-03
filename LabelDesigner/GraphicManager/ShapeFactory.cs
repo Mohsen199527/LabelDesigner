@@ -4,10 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LabelDesigner.Entities
+namespace LabelDesigner.GraphicManager
 {
     public class ShapeFactory
     {
-        
+
     }
 }

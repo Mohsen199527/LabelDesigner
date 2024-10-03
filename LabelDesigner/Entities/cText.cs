@@ -10,6 +10,7 @@ namespace LabelDesigner.Entities
     {
 
         public event EventHandler<PointF>? TextChangeEventHandler;
+        public event EventHandler SelectedItemEvent;
 
         private string? text;
         private float width = 0;
@@ -85,6 +86,11 @@ namespace LabelDesigner.Entities
         public LineModes LineMode { get; set; }
         public float FontSize { get; set; } = 18;
         public string FontFamily { get; set; } = "Tahoma";
+        public bool Bold { get; set; }
+        public bool UnderLine { get; set; }
+        public bool Italic { get; set; }
+        public Color Color { get; set; }
+        public StringAlignment StringAlignment { get; set; }
 
         public cText(string? text, PointF startPoint, LineModes lineMode = LineModes.SingleLine)
         {
@@ -133,6 +139,7 @@ namespace LabelDesigner.Entities
                     this.Mode = Mode.Move;
                 }
             }
+            if (IsSelected) { SelectedItemEvent?.Invoke(this, new EventArgs()); }
             return IsSelected;
         }
         PointF ltp, rtp, lbp, rbp;
@@ -185,38 +192,14 @@ namespace LabelDesigner.Entities
 
             using (Brush brush = new SolidBrush(Color.Red))
             {
-                //Rectangle _rect = new Rectangle(startPoint.X , startPoint.Y , Width , Height);
-                //RectangleF _rect = new RectangleF(leftTopPoint.RotatePoint(leftTopPoint.Center(Width, Height), (float)RotateDegree), new SizeF(Width, Height));
                 RectangleF _rect = new RectangleF(LeftTopPoint, new SizeF(Width, Height));
-                // Calculate the center of the rectangle
-                //PointF center = new PointF(_rect.Left + _rect.Width / 2f, _rect.Top + _rect.Height / 2f);
                 PointF center = LeftTopPoint;
                 var _state = g.Save();
-                // Translate to the center, rotate, then translate back
-                //g.TranslateTransform(center.X, center.Y);
-                //g.RotateTransform((float)RotateDegree);
-                //g.TranslateTransform(-center.X, -center.Y);
-
                 g.TranslateTransform(LeftTopPoint.X, LeftTopPoint.Y);
                 g.RotateTransform(RotateDegree);
                 g.TranslateTransform(-LeftTopPoint.X, -LeftTopPoint.Y);
-                //var x = RotatePoint(LeftTopPoint.X, LeftTopPoint.Y, RotateDegree , Width , Height);
                 g.DrawString(Text, new Font(FontFamily, FontSize, FontStyle.Bold), brush,
                   LeftTopPoint);
-
-                //g.DrawLine(new Pen(new SolidBrush(Color.Black), 1f), ltp, rtp);
-                //g.DrawLine(new Pen(new SolidBrush(Color.Red), 1f), rtp, rbp);
-                //g.DrawLine(new Pen(new SolidBrush(Color.Black), 1f), rbp, lbp);
-                //g.DrawLine(new Pen(new SolidBrush(Color.Red), 1f), lbp, ltp);
-
-                //g.DrawLine(new Pen(new SolidBrush(Color.Black), 1f), LeftTopPoint, RightTopPoint);
-                //g.DrawLine(new Pen(new SolidBrush(Color.Red), 1f), RightTopPoint, RightBottomPoint);
-                //g.DrawLine(new Pen(new SolidBrush(Color.Black), 1f), RightBottomPoint, LeftBottomPoint);
-                //g.DrawLine(new Pen(new SolidBrush(Color.Red), 1f), LeftBottomPoint, LeftTopPoint);
-
-
-                //g.DrawLine(new Pen(new SolidBrush(Color.Blue), 1f), FixedPoint, center);
-                //g.DrawLine(new Pen(new SolidBrush(Color.DarkOrange), 1f), LeftTopPoint, center);
                 if (IsSelected)
                 {
                     DrawRectangleAroundLine(g);
@@ -322,6 +305,8 @@ namespace LabelDesigner.Entities
             RightBottomPoint = new PointF(LeftTopPoint.X + ((Text?.Length ?? 0) * 12f) * (FontSize / 16.0f), LeftTopPoint.Y + _height);
             LeftBottomPoint = new PointF(LeftTopPoint.X, LeftTopPoint.Y + _height);
         }
+
+  
 
     }
 

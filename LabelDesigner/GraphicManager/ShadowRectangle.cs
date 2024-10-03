@@ -6,13 +6,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LabelDesigner.Entities
+namespace LabelDesigner.GraphicManager
 {
     public class ShadowRectangle
     {
-        public static void Do(Graphics g , PointF point , float zoomFactor , int Width    , int Height )
+        public static void Do(Graphics g, PointF point, float zoomFactor, int Width, int Height)
         {
-            Rectangle rect = new Rectangle((int)(point.X), (int)(point.Y), (int)(Width / zoomFactor), (int)(Height / zoomFactor));
+            Rectangle rect = new Rectangle((int)point.X, (int)point.Y, (int)(Width / zoomFactor), (int)(Height / zoomFactor));
             GraphicsPath path = RoundedRectanglePath.Get(rect, (int)(2 / zoomFactor) <= 0 ? 1 : (int)(2 / zoomFactor));
             using (Brush brush = new SolidBrush(Color.FromArgb(220, 0, 0, 0)))
             {

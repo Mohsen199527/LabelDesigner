@@ -2,9 +2,12 @@
 using DevExpress.Pdf.Native.BouncyCastle.Asn1.X509.Qualified;
 using DevExpress.XtraBars;
 using DevExpress.XtraEditors.Repository;
+using DevExpress.XtraPrinting.Native;
 using LabelDesigner.Components;
 using LabelDesigner.Entities;
 using LabelDesigner.Forms;
+using LabelDesigner.GraphicManager;
+using LabelDesigner.GraphicManager.Events;
 using System.Data;
 using System.Drawing.Drawing2D;
 
@@ -54,8 +57,10 @@ namespace LabelDesigner
                 g.CompositingQuality = CompositingQuality.HighQuality;
                 g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
 
-                g.ScaleTransform(zoomFactor, zoomFactor);
-                g.TranslateTransform(focusPoint.X, focusPoint.Y);
+                //g.ScaleTransform(zoomFactor, zoomFactor);
+                g.ScaleTransform(Zooming.Zoom, Zooming.Zoom);
+                //g.TranslateTransform(focusPoint.X, focusPoint.Y);
+                g.TranslateTransform(Zooming.FocusPoint.X , Zooming.FocusPoint.Y);
 
                 _clabel.DrawRect(g);
                 GraphicList.ForEach(graph => graph.Draw(e.Graphics));
@@ -78,14 +83,17 @@ namespace LabelDesigner
                 float oldZoomFactor = zoomFactor;
                 if (e.Delta > 0)
                 {
-                    zoomFactor *= 1.1f; // Zoom in
+                    //zoomFactor *= 1.1f; // Zoom in
+                    Zooming.ZoomIn();
                 }
                 else
                 {
-                    zoomFactor /= 1.1f; // Zoom out
+                    //zoomFactor /= 1.1f; // Zoom out
+                    Zooming.ZoomOut();
                 }
-                focusPoint.X -= (int)(e.X / oldZoomFactor - e.X / zoomFactor);
-                focusPoint.Y -= (int)(e.Y / oldZoomFactor - e.Y / zoomFactor);
+                //focusPoint.X -= (int) e.X * (1 / oldZoomFactor - 1 / zoomFactor);
+                //focusPoint.Y -= (int) e.Y * (1 / oldZoomFactor - 1 / zoomFactor);
+                Zooming.AdjustFocusPoint(new PointF(e.X, e.Y));
                 Bord.Invalidate();
             };
             Bord.MouseDown += (s, e) =>
@@ -335,10 +343,17 @@ namespace LabelDesigner
         {
             var graphicInstance = Activator.CreateInstance(graphicType) as IGraphic;
             if (graphicInstance != null)
-            {
-                return graphicInstance.GetInstance(point);
+            {               
+                var _instance = graphicInstance.GetInstance(point);
+                _instance.SelectedItemEvent += GraphicInstance_SelectedItemEvent;
+                return _instance;
             }
             return null;
+        }
+
+        private void GraphicInstance_SelectedItemEvent(object? sender, EventArgs e)
+        {
+            chkBold.Checked = !chkBold.Checked;
         }
 
         private void SetupCheckBoxes()

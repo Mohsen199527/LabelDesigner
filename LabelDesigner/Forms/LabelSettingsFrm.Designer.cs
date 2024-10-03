@@ -64,7 +64,7 @@
             txtWidth.Properties.Appearance.Options.UseFont = true;
             txtWidth.Properties.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             txtWidth.Properties.UseMaskAsDisplayFormat = true;
-            txtWidth.Size = new Size(379, 30);
+            txtWidth.Size = new Size(491, 30);
             txtWidth.StyleController = layoutControl1;
             txtWidth.TabIndex = 0;
             // 
@@ -84,7 +84,7 @@
             layoutControl1.Name = "layoutControl1";
             layoutControl1.OptionsView.RightToLeftMirroringApplied = true;
             layoutControl1.Root = Root;
-            layoutControl1.Size = new Size(505, 479);
+            layoutControl1.Size = new Size(617, 591);
             layoutControl1.TabIndex = 2;
             layoutControl1.Text = "layoutControl1";
             // 
@@ -97,15 +97,15 @@
             radioGroup1.Properties.Appearance.Options.UseFont = true;
             radioGroup1.Properties.Columns = 4;
             radioGroup1.Properties.Items.AddRange(new DevExpress.XtraEditors.Controls.RadioGroupItem[] { new DevExpress.XtraEditors.Controls.RadioGroupItem(1, "دائرة"), new DevExpress.XtraEditors.Controls.RadioGroupItem(2, "مربع") });
-            radioGroup1.Size = new Size(379, 44);
+            radioGroup1.Size = new Size(491, 60);
             radioGroup1.StyleController = layoutControl1;
             radioGroup1.TabIndex = 5;
             // 
             // panelControl1
             // 
-            panelControl1.Location = new Point(12, 162);
+            panelControl1.Location = new Point(12, 178);
             panelControl1.Name = "panelControl1";
-            panelControl1.Size = new Size(481, 305);
+            panelControl1.Size = new Size(593, 401);
             panelControl1.TabIndex = 4;
             // 
             // txtRounded
@@ -118,7 +118,7 @@
             txtRounded.Properties.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             txtRounded.Properties.EditFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             txtRounded.Properties.UseMaskAsDisplayFormat = true;
-            txtRounded.Size = new Size(379, 30);
+            txtRounded.Size = new Size(491, 30);
             txtRounded.StyleController = layoutControl1;
             txtRounded.TabIndex = 0;
             // 
@@ -132,7 +132,7 @@
             txtHeight.Properties.DisplayFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             txtHeight.Properties.EditFormat.FormatType = DevExpress.Utils.FormatType.Numeric;
             txtHeight.Properties.UseMaskAsDisplayFormat = true;
-            txtHeight.Size = new Size(379, 30);
+            txtHeight.Size = new Size(491, 30);
             txtHeight.StyleController = layoutControl1;
             txtHeight.TabIndex = 0;
             // 
@@ -147,7 +147,7 @@
             Root.GroupBordersVisible = false;
             Root.Items.AddRange(new DevExpress.XtraLayout.BaseLayoutItem[] { layoutControlItem1, layoutControlItem3, layoutControlItem4, layoutControlItem2, layoutControlItem5 });
             Root.Name = "Root";
-            Root.Size = new Size(505, 479);
+            Root.Size = new Size(617, 591);
             Root.TextVisible = false;
             // 
             // layoutControlItem1
@@ -157,7 +157,7 @@
             layoutControlItem1.Control = txtWidth;
             layoutControlItem1.Location = new Point(0, 0);
             layoutControlItem1.Name = "layoutControlItem1";
-            layoutControlItem1.Size = new Size(485, 34);
+            layoutControlItem1.Size = new Size(597, 34);
             layoutControlItem1.Text = "العرض";
             layoutControlItem1.TextSize = new Size(90, 23);
             // 
@@ -168,7 +168,7 @@
             layoutControlItem3.Control = txtHeight;
             layoutControlItem3.Location = new Point(0, 34);
             layoutControlItem3.Name = "layoutControlItem3";
-            layoutControlItem3.Size = new Size(485, 34);
+            layoutControlItem3.Size = new Size(597, 34);
             layoutControlItem3.Text = "الارتفاع";
             layoutControlItem3.TextSize = new Size(90, 23);
             // 
@@ -181,16 +181,16 @@
             layoutControlItem4.Control = txtRounded;
             layoutControlItem4.Location = new Point(0, 68);
             layoutControlItem4.Name = "layoutControlItem4";
-            layoutControlItem4.Size = new Size(485, 34);
+            layoutControlItem4.Size = new Size(597, 34);
             layoutControlItem4.Text = "الحواف";
             layoutControlItem4.TextSize = new Size(90, 23);
             // 
             // layoutControlItem2
             // 
             layoutControlItem2.Control = panelControl1;
-            layoutControlItem2.Location = new Point(0, 150);
+            layoutControlItem2.Location = new Point(0, 166);
             layoutControlItem2.Name = "layoutControlItem2";
-            layoutControlItem2.Size = new Size(485, 309);
+            layoutControlItem2.Size = new Size(597, 405);
             layoutControlItem2.TextSize = new Size(0, 0);
             layoutControlItem2.TextVisible = false;
             // 
@@ -201,7 +201,7 @@
             layoutControlItem5.Control = radioGroup1;
             layoutControlItem5.Location = new Point(0, 102);
             layoutControlItem5.Name = "layoutControlItem5";
-            layoutControlItem5.Size = new Size(485, 48);
+            layoutControlItem5.Size = new Size(597, 64);
             layoutControlItem5.Text = "نمط الشكل";
             layoutControlItem5.TextSize = new Size(90, 23);
             // 
@@ -211,7 +211,7 @@
             Appearance.Options.UseBackColor = true;
             AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(505, 479);
+            ClientSize = new Size(617, 591);
             ControlBox = false;
             Controls.Add(layoutControl1);
             DoubleBuffered = true;

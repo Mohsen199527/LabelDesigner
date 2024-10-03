@@ -1,6 +1,6 @@
 ﻿using System.Drawing.Drawing2D;
 
-namespace LabelDesigner.Entities
+namespace LabelDesigner.GraphicManager
 {
     public class RoundedRectanglePath
     {

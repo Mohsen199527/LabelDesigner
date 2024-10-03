@@ -25,6 +25,8 @@ namespace LabelDesigner.Entities
         private PointF rightBottomPoint;
         private PointF leftTopPoint;
 
+        public event EventHandler SelectedItemEvent;
+
         public float Width { get => RightTopPoint.X - LeftTopPoint.X; set { } }
         public float Height { get => RightBottomPoint.Y - RightTopPoint.Y ; set { } }
         public bool IsSelected { get => isSelected; set => isSelected = value; }

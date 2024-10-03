@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LabelDesigner.Entities
+namespace LabelDesigner.GraphicManager
 {
     public class cLabel
     {
@@ -17,11 +17,11 @@ namespace LabelDesigner.Entities
 
         public void DrawRect(Graphics g)
         {
-            Rectangle rect = new Rectangle((BordWidth / 2) - (Width / 2), (BordHeight / 2) - (Height / 2), Width,Height);
+            Rectangle rect = new Rectangle(BordWidth / 2 - Width / 2, BordHeight / 2 - Height / 2, Width, Height);
             GraphicsPath path = RoundedRectanglePath.Get(rect, Rounded);
 
             // Draw the shadow
-            Rectangle shadowRect = new Rectangle(rect.X + 10, rect.Y + 10, rect.Width + 2 , rect.Height + 2);
+            Rectangle shadowRect = new Rectangle(rect.X + 10, rect.Y + 10, rect.Width + 2, rect.Height + 2);
             GraphicsPath shadowPath = RoundedRectanglePath.Get(shadowRect, Rounded);
             using (Brush shadowBrush = new SolidBrush(Color.FromArgb(220, 0, 0, 0)))
             {
@@ -41,10 +41,10 @@ namespace LabelDesigner.Entities
             }
         }
 
-        public void DrawRect(Graphics g , int X , int y)
+        public void DrawRect(Graphics g, int X, int y)
         {
 
-            Rectangle rect = new Rectangle((X / 2) - (Width / 2), (y / 2) - (Height / 2), Width, Height);
+            Rectangle rect = new Rectangle(X / 2 - Width / 2, y / 2 - Height / 2, Width, Height);
             GraphicsPath path = RoundedRectanglePath.Get(rect, Rounded);
 
             // Draw the shadow
@@ -72,7 +72,7 @@ namespace LabelDesigner.Entities
         public void DrawCircle(Graphics g, int X, int y)
         {
 
-            Rectangle rect = new Rectangle((X / 2) - (Width / 2), (y / 2) - (Height / 2), Width, Height);
+            Rectangle rect = new Rectangle(X / 2 - Width / 2, y / 2 - Height / 2, Width, Height);
             GraphicsPath path = RoundedRectanglePath.Get(rect, Rounded);
 
             // Draw the shadow
@@ -102,7 +102,7 @@ namespace LabelDesigner.Entities
         {
             if (_instance is null)
             {
-                _instance =  new cLabel();
+                _instance = new cLabel();
             }
             return _instance;
         }
