@@ -17,6 +17,7 @@ namespace LabelDesigner.Entities
         private bool isSelected;
 
         public event EventHandler SelectedItemEvent;
+        public event EventHandler<Anchor> CursorChangeRequested;
 
         public PointF StartPoint { get => startPoint; set => startPoint = value; }
         public PointF EndPoint { get => endPoint; set => endPoint = value; }
@@ -59,6 +60,7 @@ namespace LabelDesigner.Entities
                 {
                     this.Mode = Mode.Resize;
                     Anchor = hndl.Anchor;
+                    CursorChangeRequested?.Invoke(this, Anchor);
                 }
                 else
                 {
@@ -173,6 +175,6 @@ namespace LabelDesigner.Entities
                                                     {PreviusPoint = point,
                                                      IsSelected = true,
                                                      Mode = Mode.Resize,
-                                                     Anchor = Entities.Anchor.RightBottom};
+                                                     Anchor = Entities.Anchor.Right};
     }
 }

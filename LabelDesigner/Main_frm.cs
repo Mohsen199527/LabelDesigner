@@ -8,12 +8,13 @@ using LabelDesigner.Entities;
 using LabelDesigner.Forms;
 using LabelDesigner.GraphicManager;
 using LabelDesigner.GraphicManager.Events;
+using LabelDesigner.Kernels;
 using System.Data;
 using System.Drawing.Drawing2D;
 
 namespace LabelDesigner
 {
-    public partial class Main_frm : DevExpress.XtraBars.Ribbon.RibbonForm
+    public partial class Main_frm : DevExpress.XtraBars.Ribbon.RibbonForm , IModeChangeNotifier
     {
         private float zoomFactor = 1.0f;
         private PointF focusPoint = new PointF(0f, 0f);
@@ -26,6 +27,7 @@ namespace LabelDesigner
         LabelSettingsFrm? lblSettings;
         private cLabel _clabel = cLabel.GetInstance();
         private bool _downBtnBold = false;
+        public ViewModel ViewModel { get; }
         public Main_frm()
         {
             InitializeComponent();
@@ -34,7 +36,12 @@ namespace LabelDesigner
             SetDoubleBuffered(Bord);
             _clabel.BordWidth = Bord.Width;
             _clabel.BordHeight = Bord.Height;
+            bordKernel = new(ctrl: Bord, label: _clabel, graphics: GraphicList);
+            moveBordKernel = new(ctrl: Bord);
             InitEvent();
+            ViewModel = new ViewModel(Bord,
+                                      this);
+
         }
 
         private void LoadPrinters()
@@ -45,57 +52,57 @@ namespace LabelDesigner
             };
             barEditItem3.EditValue = System.Drawing.Printing.PrinterSettings.InstalledPrinters[0];
         }
+        private DrawingKernel bordKernel;
+        private MoveBordKernel moveBordKernel;
+
+        public event EventHandler<Type> DrawRequested;
+        public event EventHandler MoveLabelRequested;
+        public event EventHandler SelectElementRequested;
 
         private void InitEvent()
         {
             SetupCheckBoxes();
-            Bord.Paint += (s, e) =>
-            {
-                var g = e.Graphics;
-                g.SmoothingMode = SmoothingMode.HighQuality;
-                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
-                g.CompositingQuality = CompositingQuality.HighQuality;
-                g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
+            //bordKernel.Start();
+            //Bord.Paint += (s, e) =>
+            //{
+            //    var g = e.Graphics;
+            //    GraphicMode.SetGraphicMode(GraphicMode.Quality.High, g);
+            //    g.ScaleTransform(Zooming.Zoom, Zooming.Zoom);
+            //    g.TranslateTransform(Zooming.FocusPoint.X , Zooming.FocusPoint.Y);
 
-                //g.ScaleTransform(zoomFactor, zoomFactor);
-                g.ScaleTransform(Zooming.Zoom, Zooming.Zoom);
-                //g.TranslateTransform(focusPoint.X, focusPoint.Y);
-                g.TranslateTransform(Zooming.FocusPoint.X , Zooming.FocusPoint.Y);
+            //    _clabel.DrawRect(g);
+            //    GraphicList.ForEach(graph => graph.Draw(e.Graphics));
 
-                _clabel.DrawRect(g);
-                GraphicList.ForEach(graph => graph.Draw(e.Graphics));
+            //    if (Bord.Contains(roundedTextBox))
+            //    {
+            //        var _point = new Point((int)((roundedTextBox!.Location.X + 5 - focusPoint.X * zoomFactor) / zoomFactor), (int)((roundedTextBox!.Location.Y + 5 - focusPoint.Y * zoomFactor) / zoomFactor));
 
-                if (Bord.Contains(roundedTextBox))
-                {
-                    var _point = new Point((int)((roundedTextBox!.Location.X + 5 - focusPoint.X * zoomFactor) / zoomFactor), (int)((roundedTextBox!.Location.Y + 5 - focusPoint.Y * zoomFactor) / zoomFactor));
+            //        ShadowRectangle.Do(g, _point, zoomFactor, roundedTextBox.Size.Width, roundedTextBox.Size.Height);
+            //    }
+            //    if (this.Contains(lblSettings))
+            //    {
+            //        var _point = new Point((int)((lblSettings!.Location.X + 5 - focusPoint.X * zoomFactor) / zoomFactor), (int)((lblSettings!.Location.Y + 5 - focusPoint.Y * zoomFactor) / zoomFactor));
 
-                    ShadowRectangle.Do(g, _point, zoomFactor, roundedTextBox.Size.Width, roundedTextBox.Size.Height);
-                }
-                if (this.Contains(lblSettings))
-                {
-                    var _point = new Point((int)((lblSettings!.Location.X + 5 - focusPoint.X * zoomFactor) / zoomFactor), (int)((lblSettings!.Location.Y + 5 - focusPoint.Y * zoomFactor) / zoomFactor));
+            //        ShadowRectangle.Do(g, _point, zoomFactor, lblSettings.Size.Width, lblSettings.Size.Height);
+            //    }
+            //};
 
-                    ShadowRectangle.Do(g, _point, zoomFactor, lblSettings.Size.Width, lblSettings.Size.Height);
-                }
-            };
-            Bord.MouseWheel += (s, e) =>
-            {
-                float oldZoomFactor = zoomFactor;
-                if (e.Delta > 0)
-                {
-                    //zoomFactor *= 1.1f; // Zoom in
-                    Zooming.ZoomIn();
-                }
-                else
-                {
-                    //zoomFactor /= 1.1f; // Zoom out
-                    Zooming.ZoomOut();
-                }
-                //focusPoint.X -= (int) e.X * (1 / oldZoomFactor - 1 / zoomFactor);
-                //focusPoint.Y -= (int) e.Y * (1 / oldZoomFactor - 1 / zoomFactor);
-                Zooming.AdjustFocusPoint(new PointF(e.X, e.Y));
-                Bord.Invalidate();
-            };
+
+            //Bord.MouseWheel += (s, e) =>
+            //{
+            //    if (e.Delta > 0)
+            //    {
+            //        PanAndZoomManager.ZoomIn();
+            //    }
+            //    else
+            //    {
+            //        PanAndZoomManager.ZoomOut();
+            //    }
+            //    PanAndZoomManager.AdjustFocusPointInScale(new PointF(e.X, e.Y));
+            //    Bord.Invalidate();
+            //};
+
+
             Bord.MouseDown += (s, e) =>
             {
                 if (roundedTextBox is not null && !(e.Location == roundedTextBox.Location))
@@ -116,106 +123,118 @@ namespace LabelDesigner
                     }
                     this.Refresh();
                 }
-                var _point = new Point((int)((e.Location.X - focusPoint.X * zoomFactor) / zoomFactor), (int)((e.Location.Y - focusPoint.Y * zoomFactor) / zoomFactor));
-                var _movable = e.Button == MouseButtons.Left && Control.ModifierKeys == Keys.Control;
-                if (_movable)
-                {
-                    moveBord = true;
-                    lastMousePosition = e.Location;
-                    Bord.Cursor = Cursors.SizeAll;
-                }
-                else
-                {
-                    moveBord = false;
-                    Bord.Cursor = Cursors.Default;
-                }
-                if (e.Clicks > 1)
-                {
-                    if (GraphicList.Any(n => n.Contains(_point)))
-                    {
-                        foreach (IText itxt in GraphicList.Where(n => n.Contains(_point)).OfType<IText>())
-                        {
-                            itxt.IsDoubleClickOn(_point);
-                            Bord.Invalidate();
-                        }
-                    }
-                    else
-                    {
-                        lblSettings = new LabelSettingsFrm();
-                        lblSettings.StartPosition = FormStartPosition.CenterParent;
-                        lblSettings.ShowDialog();
-                    }
+                //var _point = new Point((int)((e.Location.X - focusPoint.X * zoomFactor) / zoomFactor), (int)((e.Location.Y - focusPoint.Y * zoomFactor) / zoomFactor));
+                //PointF _point = GraphicCalculation.CalcuatePosition(e.Location);
+                //var _movable = e.Button == MouseButtons.Left && Control.ModifierKeys == Keys.Control;
+                ////move label
+                //if (_movable)
+                //{
+                //    moveBord = true;
+                //    lastMousePosition = e.Location;
+                //    Bord.Cursor = Cursors.SizeAll;
+                //}
+                //else
+                //{
+                //    moveBord = false;
+                //    Bord.Cursor = Cursors.Default;
+                //}
+                //if (e.Clicks > 1)
+                //{
+                //    if (GraphicList.Any(n => n.Contains(_point)))
+                //    {
+                //        foreach (IText itxt in GraphicList.Where(n => n.Contains(_point)).OfType<IText>())
+                //        {
+                //            itxt.IsDoubleClickOn(_point);
+                //            Bord.Invalidate();
+                //        }
+                //    }
+                //    else
+                //    {
+                //        lblSettings = new LabelSettingsFrm();
+                //        lblSettings.StartPosition = FormStartPosition.CenterParent;
+                //        lblSettings.ShowDialog();
+                //    }
+                //}
+                //else
+                //{
+                //    //draw controls
+                //    if (e.Button == MouseButtons.Left && !_movable && isDrawable)
+                //    {
+                //        GraphicList.
+                //        Add(CreateGraphicInstance(graphicType!, _point)!.
+                //        BindEvent(IText_TextChanged));
+                //        Bord.Invalidate();
+                //    }
 
+                //    //check if mouse down on it 
+                //    if (e.Button == MouseButtons.Left && !_movable && !isDrawable)
+                //    {
+                //        GraphicList.ForEach(graph =>
+                //        {
+                //            if (graph.Contains(_point))
+                //            {
+                //                graph.PreviusPoint = _point;
+                //            }
+                //        });
+                //        Bord.Invalidate();
+                //    }
+                //}
+                //Bord.Invalidate();
+            };
+            //clear select from all controls where rest mode 
+            // rest move bord(label)  and isdrawable(add new object)
+            // at end invalidate to remove any shape for any another mode of object
 
-                }
-                else
-                {
-                    if (e.Button == MouseButtons.Left && !_movable && isDrawable)
-                    {
-                        GraphicList.
-                        Add(CreateGraphicInstance(graphicType!, _point)!.
-                        BindEvent(IText_TextChanged));
-                        Bord.Invalidate();
-                    }
-                    if (e.Button == MouseButtons.Left && !_movable && !isDrawable)
-                    {
-                        GraphicList.ForEach(graph =>
-                        {
-                            if (graph.Contains(_point))
-                            {
-                                graph.PreviusPoint = _point;
-                            }
-                        });
-                        Bord.Invalidate();
-                    }
-                }
-            };
-            Bord.MouseUp += (s, e) =>
-            {
-                moveBord = false;
-                isDrawable = false;
-                Bord.Cursor = Cursors.Default;
-                GraphicList.ForEach(graph => { graph.Mode = Mode.None; });
-                Bord.Invalidate();
-            };
-            this.KeyDown += (s, e) =>
-            {
-                switch (e.KeyCode)
-                {
-                    case Keys.Left:
-                        focusPoint.X -= 10f;
-                        break;
-                    case Keys.Right:
-                        focusPoint.X += 10f; ;
-                        break;
-                    case Keys.Up:
-                        focusPoint.Y -= 10f; ;
-                        break;
-                    case Keys.Down:
-                        focusPoint.Y += 10f; ;
-                        break;
-                    default:
-                        break;
-                }
-                Bord.Invalidate();
-            };
+            //Bord.MouseUp += (s, e) =>
+            //{
+            //    moveBord = false;
+            //    isDrawable = false;
+            //    Bord.Cursor = Cursors.Default;
+            //    GraphicList.ForEach(graph => { graph.Mode = Mode.None; });
+            //    Bord.Invalidate();
+            //};
+
+            //this.KeyDown += (s, e) =>
+            //{
+            //    //switch (e.KeyCode)
+            //    //{
+            //    //    case Keys.Left:
+            //    //        GraphicKeyboard.Left();
+            //    //        break;
+            //    //    case Keys.Right:
+            //    //        GraphicKeyboard.Right();
+            //    //        break;
+            //    //    case Keys.Up:
+            //    //        GraphicKeyboard.Up();
+            //    //        break;
+            //    //    case Keys.Down:
+            //    //        GraphicKeyboard.Down();
+            //    //        break;
+            //    //    default:
+            //    //        break;
+            //    //}
+            //    //Bord.Invalidate();
+            //};
             btnLine.ItemClick += (s, e) =>
             {
                 isDrawable = true;
-                graphicType = typeof(cLine);
-                GraphicList.ForEach(graph => graph.IsSelected = false);
+                DrawRequested?.Invoke(this, typeof(cLine));
+                //graphicType = typeof(cLine);
+                //GraphicList.ForEach(graph => graph.IsSelected = false);
             };
             btnRectangle.ItemClick += (s, e) =>
             {
                 isDrawable = true;
-                graphicType = typeof(cRectangle);
-                GraphicList.ForEach(graph => graph.IsSelected = false);
+                DrawRequested?.Invoke(this, typeof(cRectangle));
+                //graphicType = typeof(cRectangle);
+                //GraphicList.ForEach(graph => graph.IsSelected = false);
             };
             btnText.ItemClick += (s, e) =>
             {
-                isDrawable = true;
-                graphicType = typeof(cText);
-                GraphicList.ForEach(graph => graph.IsSelected = false);
+                DrawRequested?.Invoke(this, typeof(cText));
+                //isDrawable = true;
+                //graphicType = typeof(cText);
+                //GraphicList.ForEach(graph => graph.IsSelected = false);
             };
             btnLine.ItemDoubleClick += (s, e) =>
             {
@@ -270,31 +289,33 @@ namespace LabelDesigner
             Bord.MouseMove += (s, e) =>
             {
                 lblMouseLocation.Caption = $"X : {e.Location.X / zoomFactor - focusPoint.X} Y : {e.Location.Y / zoomFactor - focusPoint.Y}";
-                if (moveBord)
-                {
-                    var dx = (e.X - lastMousePosition.X) / zoomFactor;
-                    var dy = (e.Y - lastMousePosition.Y) / zoomFactor;
 
-                    focusPoint = new PointF(focusPoint.X + dx, focusPoint.Y + dy);
-
-                    lastMousePosition = e.Location;
-                    Bord.Invalidate();
-                }
-                GraphicList.Where(n => n.IsSelected == true).ToList().ForEach(graph =>
-                {
-                    var dx = (e.X - lastMousePosition.X) / zoomFactor;
-                    var dy = (e.Y - lastMousePosition.Y) / zoomFactor;
-                    var _point = new Point((int)((e.Location.X - focusPoint.X * zoomFactor) / zoomFactor), (int)((e.Location.Y - focusPoint.Y * zoomFactor) / zoomFactor));
-                    graph.
-                    CalculateOffset(_point).
-                    SetPreviusPoint(_point).
-                    Move(_point);
-                    if (typeof(IRectangle).IsAssignableFrom(graph.GetType()))
-                    {
-                        ((IRectangle)graph).Rotate(_point);
-                    }
-                });
-                Bord.Invalidate();
+                ////if (moveBord)
+                ////{
+                ////    //adujst focus point when mouse move 
+                ////    PanAndZoomManager.AdjustFocusPointInMove(GraphicCalculation.GetDetla(e.Location, lastMousePosition));
+                ////    //var dx = (e.X - lastMousePosition.X) / zoomFactor;
+                ////    //var dy = (e.Y - lastMousePosition.Y) / zoomFactor;
+                ////    //focusPoint = new PointF(focusPoint.X + dx, focusPoint.Y + dy);
+                ////    lastMousePosition = e.Location;
+                ////    Bord.Invalidate();
+                ////}
+                //GraphicList.Where(n => n.IsSelected == true).ToList().ForEach(graph =>
+                //{
+                //    var dx = (e.X - lastMousePosition.X) / zoomFactor;
+                //    var dy = (e.Y - lastMousePosition.Y) / zoomFactor;
+                //    PointF _point = GraphicCalculation.CalcuatePosition(e.Location);
+                //    //var _point = new Point((int)((e.Location.X - focusPoint.X * zoomFactor) / zoomFactor), (int)((e.Location.Y - focusPoint.Y * zoomFactor) / zoomFactor));
+                //    graph.
+                //    CalculateOffset(_point).
+                //    SetPreviusPoint(_point).
+                //    Move(_point);
+                //    if (typeof(IRectangle).IsAssignableFrom(graph.GetType()))
+                //    {
+                //        ((IRectangle)graph).Rotate(_point);
+                //    }
+                //});
+                //Bord.Invalidate();
             };
             btnFit.ItemClick += (s, e) =>
             {
@@ -326,11 +347,11 @@ namespace LabelDesigner
 
         public void IText_TextChanged(object? sender, PointF e)
         {
-            var _point1 = new Point((int)((e.X + focusPoint.X) * zoomFactor), (int)((e.Y + focusPoint.Y) * zoomFactor));
-
+            //var _point1 = new Point((int)((e.X + focusPoint.X) * zoomFactor), (int)((e.Y + focusPoint.Y) * zoomFactor));
+            PointF _point1 = GraphicCalculation.CalcuatePosition(e);
             roundedTextBox = new RoundedTextBox((IText)sender!, size: new Size(200, 50))
             {
-                Location = new Point(_point1.X, _point1.Y),
+                Location = new Point((int)_point1.X, (int)_point1.Y),
                 Parent = this
             };
 
@@ -346,9 +367,29 @@ namespace LabelDesigner
             {               
                 var _instance = graphicInstance.GetInstance(point);
                 _instance.SelectedItemEvent += GraphicInstance_SelectedItemEvent;
+                _instance.CursorChangeRequested += _instance_CursorChangeRequested;
                 return _instance;
             }
             return null;
+        }
+
+        private void _instance_CursorChangeRequested(object? sender, Anchor e)
+        {
+            switch (e)
+            {
+                case Entities.Anchor.LeftTop:
+                    Bord.Cursor = Cursors.PanNW;
+                    break;
+                case Entities.Anchor.RightBottom:
+                    Bord.Cursor = Cursors.PanSE;
+                    break;
+                case Entities.Anchor.None:
+                    Bord.Cursor = Cursors.Default;
+                    break;
+                default:
+                    Bord.Cursor = Cursors.Default;
+                    break;
+            }
         }
 
         private void GraphicInstance_SelectedItemEvent(object? sender, EventArgs e)

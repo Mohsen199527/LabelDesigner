@@ -20,6 +20,7 @@ namespace LabelDesigner.Entities
         Mode Mode { get; set; }
 
         event EventHandler SelectedItemEvent;
+        event EventHandler<Anchor> CursorChangeRequested;
         abstract IGraphic GetInstance(PointF point);
         IGraphic BindEvent(EventHandler<PointF> handler) {return this;}
     }

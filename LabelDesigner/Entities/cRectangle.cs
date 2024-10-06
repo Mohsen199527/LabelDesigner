@@ -26,6 +26,7 @@ namespace LabelDesigner.Entities
         private PointF leftTopPoint;
 
         public event EventHandler SelectedItemEvent;
+        public event EventHandler<Anchor> CursorChangeRequested;
 
         public float Width { get => RightTopPoint.X - LeftTopPoint.X; set { } }
         public float Height { get => RightBottomPoint.Y - RightTopPoint.Y ; set { } }
@@ -83,6 +84,7 @@ namespace LabelDesigner.Entities
                 {
                     this.Mode = Mode.Resize;
                     Anchor = hndl.Anchor;
+                    CursorChangeRequested?.Invoke(this, Anchor);
                 }
                 else
                 {

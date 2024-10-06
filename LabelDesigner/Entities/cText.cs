@@ -11,6 +11,7 @@ namespace LabelDesigner.Entities
 
         public event EventHandler<PointF>? TextChangeEventHandler;
         public event EventHandler SelectedItemEvent;
+        public event EventHandler<Anchor> CursorChangeRequested;
 
         private string? text;
         private float width = 0;
@@ -133,6 +134,7 @@ namespace LabelDesigner.Entities
                     this.Mode = Mode.Rotate;
                     Anchor = hndl.Anchor;
                     IsSelected = true;
+                    CursorChangeRequested?.Invoke(this, Anchor);
                 }
                 else
                 {
