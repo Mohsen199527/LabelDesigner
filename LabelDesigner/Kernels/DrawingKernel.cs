@@ -1,8 +1,7 @@
-﻿using LabelDesigner.GraphicManager.Events;
-using LabelDesigner.GraphicManager;
+﻿using DevExpress.Utils.Extensions;
 using LabelDesigner.Entities;
-using DevExpress.XtraDiagram.Bars;
-using DevExpress.Utils.Extensions;
+using LabelDesigner.GraphicManager;
+using LabelDesigner.GraphicManager.Events;
 
 namespace LabelDesigner.Kernels
 {
@@ -49,6 +48,7 @@ namespace LabelDesigner.Kernels
             g.TranslateTransform(PanAndZoomManager.FocusPoint.X, PanAndZoomManager.FocusPoint.Y);
             _label.DrawRect(g);
             _graphics.ForEach(graph => graph.Draw(e.Graphics));
+            SelecterRectangle.Draw(g);
         }
     }
 }

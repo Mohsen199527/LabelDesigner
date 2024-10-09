@@ -10,16 +10,10 @@ using System.Threading.Tasks;
 
 namespace LabelDesigner
 {
-    public class ViewModel : INotifyCompleteDraw
+    public class ViewModel 
     {
-        // create 2 events form pub and kernels are sub 
-        // when one press any shape button then raise Draw event 
-        // when press ctrl with mouse left btn
-        // in mouse up or key up then reset 
         private List<Entities.IGraphic> _graphicList = new List<Entities.IGraphic>();
         private cLabel _clabel = cLabel.GetInstance();
-
-        public event EventHandler NotifyCompleteDraw;
 
         public Control _ctrl { get; }
         public Form _form { get; }
@@ -44,20 +38,16 @@ namespace LabelDesigner
                                                            notifier: (IModeChangeNotifier)_form,
                                                            graphics: _graphicList);
             _kernels = new List<IKernel>(); 
-            _kernels?.Add(_drawingKernel);
-            _kernels?.Add(new MoveBordKernel(ctrl:_ctrl));
             _kernels?.Add(new DirectionalKeyKernel(frm: _form, ctrl: _ctrl));
+            _kernels?.Add(new MoveBordKernel(ctrl:_ctrl));
             _kernels?.Add(new ZoomAndPanKernel(ctrl: _ctrl));
-            _kernels?.Add(new MouseReleaseKernel(ctrl: _ctrl, graphics: _graphicList));
             _kernels?.Add(_drawGraphicKernel);
             _kernels?.Add(new SelectElementKernel(ctrl: _ctrl, graphics: _graphicList));
+            _kernels?.Add(new MouseReleaseKernel(ctrl: _ctrl, graphics: _graphicList));
             _kernels?.Add(new MoveElementKernel(ctrl: _ctrl, graphics: _graphicList));
-            _drawGraphicKernel.NotifyCompleteDraw += _drawGraphicKernel_NotifyCompleteDraw;
-        }
-
-        private void _drawGraphicKernel_NotifyCompleteDraw(object? sender, EventArgs e)
-        {
-            
+            //shuold add event or shared varible to notify when can draw selecter
+            _kernels?.Add(new DrawSelecterKernel(ctrl: _ctrl, graphics: _graphicList));
+            _kernels?.Add(_drawingKernel);
         }
 
         public void StartKernels()
@@ -85,10 +75,11 @@ namespace LabelDesigner
 
     }
 
-    public interface INotifyCompleteDraw
-    {
-        event EventHandler NotifyCompleteDraw;
-    }
+    //public interface INotifyDraw
+    //{
+    //    event EventHandler NotifyCompleteDraw;
+    //    event EventHandler NotifyDrawing;
+    //}
 
     public enum Element
     {

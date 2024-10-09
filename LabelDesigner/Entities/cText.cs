@@ -1,5 +1,7 @@
 ﻿using System.Diagnostics;
 using System.Drawing.Drawing2D;
+using System.Net;
+using System.Numerics;
 namespace LabelDesigner.Entities
 {
     public class cText : 
@@ -28,6 +30,7 @@ namespace LabelDesigner.Entities
         public float Width { get => ((Text?.Length ?? 0) * 12f) * (FontSize / 16.0f); set => width = value; }
         public float Height { get => 24 * (FontSize / 16.0f); set => height = value; }
         public bool IsSelected { get => isSelected; set => isSelected = value; }
+        public bool UnderGrouping { get; set; }
         public PointF PreviusPoint
         {
             get
@@ -92,6 +95,21 @@ namespace LabelDesigner.Entities
         public bool Italic { get; set; }
         public Color Color { get; set; }
         public StringAlignment StringAlignment { get; set; }
+        public SelectMode SelectMode { get; set; }
+
+        public RectangleF Boundry
+        {
+            get
+            {
+                RectangleF _rect;
+                var _x = Math.Min(LeftTopPoint.X, RightBottomPoint.X);
+                var _y = Math.Min(LeftTopPoint.Y, RightBottomPoint.Y);
+                var _width = Math.Abs(LeftTopPoint.X - RightBottomPoint.X);
+                var _height = Math.Abs(LeftTopPoint.Y - RightBottomPoint.Y);
+                _rect = new RectangleF(_x, _y, _width, _height);
+                return _rect;
+            }
+        }
 
         public cText(string? text, PointF startPoint, LineModes lineMode = LineModes.SingleLine)
         {
@@ -249,10 +267,10 @@ namespace LabelDesigner.Entities
         {
             if (Mode.Move == this.Mode)
             {
-                leftTopPoint = new PointF((int)leftTopPoint.X + Offset.X, (int)leftTopPoint.Y + Offset.Y);
-                rightTopPoint = new PointF((int)leftTopPoint.X + Width + Offset.X, (int)leftTopPoint.Y + Offset.Y);
-                rightBottomPoint = new PointF((int)leftTopPoint.X + Width + Offset.X, (int)leftTopPoint.Y + Height + Offset.Y);
-                leftBottomPoint = new PointF((int)leftTopPoint.X + Offset.X, (int)leftTopPoint.Y + Height + Offset.Y);
+                leftTopPoint = new PointF(leftTopPoint.X + Offset.X, leftTopPoint.Y + Offset.Y);
+                rightTopPoint = new PointF(leftTopPoint.X + Width + Offset.X, leftTopPoint.Y + Offset.Y);
+                rightBottomPoint = new PointF(leftTopPoint.X + Width + Offset.X, leftTopPoint.Y + Height + Offset.Y);
+                leftBottomPoint = new PointF(leftTopPoint.X + Offset.X, leftTopPoint.Y + Height + Offset.Y);
             }
             return this;
         }

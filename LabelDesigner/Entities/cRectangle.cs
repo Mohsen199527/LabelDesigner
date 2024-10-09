@@ -1,14 +1,5 @@
-﻿using DevExpress.CodeParser;
-using DevExpress.DataProcessing.InMemoryDataProcessor;
-using DevExpress.XtraSpreadsheet.Import.Xls;
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Drawing.Drawing2D;
-using System.Linq;
+﻿using System.Drawing.Drawing2D;
 using System.Net;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LabelDesigner.Entities
 {
@@ -25,8 +16,8 @@ namespace LabelDesigner.Entities
         private PointF rightBottomPoint;
         private PointF leftTopPoint;
 
-        public event EventHandler SelectedItemEvent;
-        public event EventHandler<Anchor> CursorChangeRequested;
+        public event EventHandler? SelectedItemEvent;
+        public event EventHandler<Anchor>? CursorChangeRequested;
 
         public float Width { get => RightTopPoint.X - LeftTopPoint.X; set { } }
         public float Height { get => RightBottomPoint.Y - RightTopPoint.Y ; set { } }
@@ -37,6 +28,7 @@ namespace LabelDesigner.Entities
         public Mode Mode { get; set; }
         public IList<Handle> Handles { get; set; } = new List<Handle>();
         public float RotateDegree { get ; set ; }
+        public bool UnderGrouping { get; set; }
         public PointF LeftBottomPoint
         {
             get => leftBottomPoint;
@@ -60,7 +52,22 @@ namespace LabelDesigner.Entities
             get => leftTopPoint;
             set => leftTopPoint = value;
         }
+        public SelectMode SelectMode { get; set; }
         public PointF Center => PointF.Empty;
+
+        public RectangleF Boundry
+        {
+            get
+            {
+                RectangleF _rect;
+                var _x = Math.Min(LeftTopPoint.X, RightBottomPoint.X);
+                var _y = Math.Min(LeftTopPoint.Y, RightBottomPoint.Y);
+                var _width = Math.Abs(LeftTopPoint.X - RightBottomPoint.X);
+                var _height = Math.Abs(LeftTopPoint.Y - RightBottomPoint.Y);
+                _rect = new RectangleF(_x, _y, _width, _height);
+                return _rect;
+            }
+        }
 
         public cRectangle()
         {
@@ -70,9 +77,9 @@ namespace LabelDesigner.Entities
         public cRectangle(PointF startPoint)
         {
             LeftTopPoint = startPoint;
-            RightTopPoint = new PointF(LeftTopPoint.X + 20, LeftTopPoint.Y);
-            LeftBottomPoint = new PointF(LeftTopPoint.X, LeftTopPoint.Y + 20);
-            RightBottomPoint = new PointF(LeftTopPoint.X + 20, LeftTopPoint.Y + 20);
+            RightTopPoint = new PointF(LeftTopPoint.X + 50, LeftTopPoint.Y);
+            LeftBottomPoint = new PointF(LeftTopPoint.X, LeftTopPoint.Y + 50);
+            RightBottomPoint = new PointF(LeftTopPoint.X + 50, LeftTopPoint.Y + 50);
         }
 
         public bool Contains(PointF p)

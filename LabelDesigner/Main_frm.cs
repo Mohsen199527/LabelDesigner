@@ -208,7 +208,7 @@ namespace LabelDesigner
             //    //        GraphicKeyboard.Up();
             //    //        break;
             //    //    case Keys.Down:
-            //    //        GraphicKeyboard.Down();
+            //    //         GraphicKeyboard.Down();
             //    //        break;
             //    //    default:
             //    //        break;
@@ -219,6 +219,7 @@ namespace LabelDesigner
             {
                 isDrawable = true;
                 DrawRequested?.Invoke(this, typeof(cLine));
+
                 //graphicType = typeof(cLine);
                 //GraphicList.ForEach(graph => graph.IsSelected = false);
             };

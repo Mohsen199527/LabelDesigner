@@ -7,7 +7,6 @@ namespace LabelDesigner.Kernels
     {
         public Control _ctrl { get; } = ctrl;
         public IList<IGraphic> _graphics { get; } = graphics;
-        private bool _canMove = false;
 
         public IKernel Initialize()
         {
@@ -20,26 +19,21 @@ namespace LabelDesigner.Kernels
             return this;
         }
 
-        private void _notifier_DrawRequested(object? sender, Type e)
-        {
-            _canMove = false;
-        }
-
-        // make it awarance be mode of graphic object 
         private void _ctrl_MouseDown(object? sender, MouseEventArgs e)
         {
             PointF mousePositionAffected = GraphicCalculation.CalcuatePosition(e.Location);
             if (e.Button == MouseButtons.Left && !(Control.ModifierKeys == Keys.Control))
             {
-                _graphics.ForEach(graph =>
+                if (_graphics.Where(n=> n.SelectMode == SelectMode.Grouping ).All(n=> !n.Contains(mousePositionAffected)))
                 {
-                    if (graph.Contains(mousePositionAffected))
-                    {
-                        graph.PreviusPoint = mousePositionAffected;
-                    }
-                });
-                _ctrl.Invalidate();
+                    HandleSingleSelection(mousePositionAffected);
+                }
+                else
+                {
+                    HandleGroupingSelection(mousePositionAffected);
+                }
             }
+            _ctrl.Invalidate();
         }
 
         public IKernel Stop()
@@ -47,5 +41,28 @@ namespace LabelDesigner.Kernels
             _ctrl.MouseDown -= _ctrl_MouseDown;
             return this;
         }
+
+        private void HandleSingleSelection(PointF mousePosition)
+        {
+            _graphics.ForEach(graph =>
+            {
+                if (graph.Contains(mousePosition))
+                {
+                    graph.PreviusPoint = mousePosition;
+                }
+                graph.SelectMode = SelectMode.Single;
+            });
+        }
+
+        private void HandleGroupingSelection(PointF mousePosition)
+        {
+            _graphics.Where(n => n.SelectMode == SelectMode.Grouping).ForEach(graph =>
+            {
+                graph.PreviusPoint = mousePosition;
+                graph.Mode = Mode.Move;
+                graph.IsSelected = true;
+            });
+        }
+
     }
 }

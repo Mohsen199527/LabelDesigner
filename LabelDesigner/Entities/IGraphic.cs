@@ -14,10 +14,14 @@ namespace LabelDesigner.Entities
         PointF Center { get; }
         bool Contains(PointF p);
         bool IsSelected { get; set; }
+        bool UnderGrouping { get; set; }
         PointF PreviusPoint { get; set; }
         PointF Offset { get; set; }
         Anchor Anchor { get; set; }
+        RectangleF Boundry { get; }
         Mode Mode { get; set; }
+        SelectMode SelectMode { get; set; }
+
 
         event EventHandler SelectedItemEvent;
         event EventHandler<Anchor> CursorChangeRequested;
@@ -49,6 +53,12 @@ namespace LabelDesigner.Entities
         Resize = 2 ,
         None = 3 ,
         Rotate = 4,
+    }
+
+    public enum SelectMode
+    {
+        Single = 1,
+        Grouping = 2,
     }
 
 }

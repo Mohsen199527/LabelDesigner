@@ -2,7 +2,7 @@
 using LabelDesigner.GraphicManager;
 namespace LabelDesigner.Kernels
 {
-    public class DrawGraphicKernel(Control ctrl, IModeChangeNotifier notifier , IList<IGraphic> graphics) : IKernel , INotifyCompleteDraw
+    public class DrawGraphicKernel(Control ctrl, IModeChangeNotifier notifier , IList<IGraphic> graphics) : IKernel
     {
         private Control _ctrl { get; } = ctrl;
         public IModeChangeNotifier _notifier { get; } = notifier;
@@ -34,7 +34,6 @@ namespace LabelDesigner.Kernels
                 _graphics?.Add(CreateGraphicInstance(_type , mousePositionAffected));
                 _ctrl.Invalidate();
                 _canDraw = false;
-                NotifyCompleteDraw?.Invoke(this, EventArgs.Empty);
             }
         }
 

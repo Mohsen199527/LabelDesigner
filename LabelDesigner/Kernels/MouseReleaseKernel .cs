@@ -2,6 +2,7 @@
 using DevExpress.XtraCharts.Designer.Native;
 using DevExpress.XtraSpreadsheet.Internal;
 using LabelDesigner.Entities;
+using LabelDesigner.GraphicManager;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -28,8 +29,9 @@ namespace LabelDesigner.Kernels
 
         private void _ctrl_MouseUp(object? sender, MouseEventArgs e)
         {
-            _graphics.ForEach(n => n.Mode = Mode.None);
+            _graphics.ForEach(n => { n.Mode = Mode.None; n.UnderGrouping = false; });
             _ctrl.Cursor = Cursors.Default;
+            SelecterRectangle.DrawSelect = false;
             _ctrl.Invalidate();
         }
 

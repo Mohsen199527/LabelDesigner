@@ -16,8 +16,8 @@ namespace LabelDesigner.Entities
         private PointF previusPoint;
         private bool isSelected;
 
-        public event EventHandler SelectedItemEvent;
-        public event EventHandler<Anchor> CursorChangeRequested;
+        public event EventHandler? SelectedItemEvent;
+        public event EventHandler<Anchor>? CursorChangeRequested;
 
         public PointF StartPoint { get => startPoint; set => startPoint = value; }
         public PointF EndPoint { get => endPoint; set => endPoint = value; }
@@ -30,6 +30,23 @@ namespace LabelDesigner.Entities
 
         public PointF Center => PointF.Empty;
 
+        public bool UnderGrouping { get; set; }
+
+        public RectangleF Boundry
+        {
+            get
+            {
+                RectangleF _rect;
+                var _x = Math.Min(StartPoint.X, EndPoint.X);
+                var _y = Math.Min(StartPoint.Y, EndPoint.Y);
+                var _width = Math.Abs(StartPoint.X - EndPoint.X);
+                var _height = Math.Abs(StartPoint.Y - EndPoint.Y);
+                _rect = new RectangleF(_x, _y, _width, _height);
+                return _rect;
+            }
+        }
+        public SelectMode SelectMode { get; set; }
+
         public cLine()
         {
             StartPoint = new PointF(0, 0);
@@ -39,7 +56,7 @@ namespace LabelDesigner.Entities
         public cLine(PointF startPoint)
         {
             StartPoint = startPoint;
-            EndPoint = new PointF(startPoint.X + 1,startPoint.Y + 1);
+            EndPoint = new PointF(startPoint.X + 50,startPoint.Y + 50);
             PreviusPoint = startPoint;
             IsSelected = true;
             Mode = Mode.Resize;

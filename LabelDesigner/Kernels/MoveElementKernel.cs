@@ -1,4 +1,5 @@
-﻿using LabelDesigner.Entities;
+﻿using DevExpress.Mvvm.Native;
+using LabelDesigner.Entities;
 using LabelDesigner.GraphicManager;
 
 namespace LabelDesigner.Kernels
@@ -21,19 +22,10 @@ namespace LabelDesigner.Kernels
 
         private void _ctrl_MouseMove(object? sender, MouseEventArgs e)
         {
-            _graphics.Where(n => n.IsSelected == true).ToList().ForEach(graph =>
-            {
-                PointF mousePositionAffected = GraphicCalculation.CalcuatePosition(e.Location);
-                graph.
-                CalculateOffset(mousePositionAffected).
-                SetPreviusPoint(mousePositionAffected).
-                Move(mousePositionAffected);
-                if (typeof(IRectangle).IsAssignableFrom(graph.GetType()))
-                {
-                    ((IRectangle)graph).Rotate(mousePositionAffected);
-                }
-                _ctrl.Invalidate();
-            });
+            PointF mousePositionAffected = GraphicCalculation.CalcuatePosition(e.Location);
+            ProcessGraphicsUnderGrouping(SelectMode.Grouping, mousePositionAffected);
+            ProcessGraphics(SelectMode.Single, mousePositionAffected);
+            _ctrl.Invalidate();
         }
 
         public IKernel Stop()
@@ -41,5 +33,44 @@ namespace LabelDesigner.Kernels
             _ctrl.MouseMove -= _ctrl_MouseMove;
             return this;
         }
+
+        private void ProcessGraphicsUnderGrouping(SelectMode selectMode, PointF mousePositionAffected)
+        {
+            var selectedGraphics = _graphics
+                .Where(n => n.IsSelected && n.SelectMode == selectMode && !n.UnderGrouping)
+                .ToList();
+
+            foreach (var graph in selectedGraphics)
+            {
+                graph.CalculateOffset(mousePositionAffected)
+                     .SetPreviusPoint(mousePositionAffected)
+                     .Move(mousePositionAffected);
+
+                if (graph is IRectangle rectangle)
+                {
+                    rectangle.Rotate(mousePositionAffected);
+                }
+            }
+        }
+
+        private void ProcessGraphics(SelectMode selectMode, PointF mousePositionAffected)
+        {
+            var selectedGraphics = _graphics
+                .Where(n => n.IsSelected && n.SelectMode == selectMode)
+                .ToList();
+
+            foreach (var graph in selectedGraphics)
+            {
+                graph.CalculateOffset(mousePositionAffected)
+                     .SetPreviusPoint(mousePositionAffected)
+                     .Move(mousePositionAffected);
+
+                if (graph is IRectangle rectangle)
+                {
+                    rectangle.Rotate(mousePositionAffected);
+                }
+            }
+        }
+
     }
 }
