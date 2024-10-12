@@ -3,6 +3,7 @@ using DevExpress.Pdf.Native.BouncyCastle.Asn1.X509.Qualified;
 using DevExpress.XtraBars;
 using DevExpress.XtraEditors.Repository;
 using DevExpress.XtraPrinting.Native;
+using DevExpress.XtraRichEdit.Import.EPub;
 using LabelDesigner.Components;
 using LabelDesigner.Entities;
 using LabelDesigner.Forms;
@@ -14,7 +15,7 @@ using System.Drawing.Drawing2D;
 
 namespace LabelDesigner
 {
-    public partial class Main_frm : DevExpress.XtraBars.Ribbon.RibbonForm , IModeChangeNotifier
+    public partial class Main_frm : DevExpress.XtraBars.Ribbon.RibbonForm , IModeChangeNotifier , IItemSelected
     {
         private float zoomFactor = 1.0f;
         private PointF focusPoint = new PointF(0f, 0f);
@@ -367,7 +368,7 @@ namespace LabelDesigner
             if (graphicInstance != null)
             {               
                 var _instance = graphicInstance.GetInstance(point);
-                _instance.SelectedItemEvent += GraphicInstance_SelectedItemEvent;
+                _instance.ItemSelected += GraphicInstance_SelectedItemEvent;
                 _instance.CursorChangeRequested += _instance_CursorChangeRequested;
                 return _instance;
             }
@@ -434,5 +435,16 @@ namespace LabelDesigner
             chkRightAlign.CheckedChanged += OnAlignCheckedChanged;
         }
 
+        public void ItemSelectedHandler(object? sender, EventArgs e)
+        {
+            FontGroupAlignmentRibbon.Enabled = false;
+            FontGroupRibbon.Enabled = false;
+        }
+
+        public void ItemDeselectedHandler(object? sender, EventArgs e)
+        {
+            FontGroupAlignmentRibbon.Enabled = false;
+            FontGroupRibbon.Enabled = false;
+        }
     }
 }

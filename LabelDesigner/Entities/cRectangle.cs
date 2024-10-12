@@ -16,8 +16,9 @@ namespace LabelDesigner.Entities
         private PointF rightBottomPoint;
         private PointF leftTopPoint;
 
-        public event EventHandler? SelectedItemEvent;
+        public event EventHandler? ItemSelected;
         public event EventHandler<Anchor>? CursorChangeRequested;
+        public event EventHandler ItemDeselected;
 
         public float Width { get => RightTopPoint.X - LeftTopPoint.X; set { } }
         public float Height { get => RightBottomPoint.Y - RightTopPoint.Y ; set { } }

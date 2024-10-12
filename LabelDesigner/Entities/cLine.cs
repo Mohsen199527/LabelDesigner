@@ -16,8 +16,9 @@ namespace LabelDesigner.Entities
         private PointF previusPoint;
         private bool isSelected;
 
-        public event EventHandler? SelectedItemEvent;
+        public event EventHandler? ItemSelected;
         public event EventHandler<Anchor>? CursorChangeRequested;
+        public event EventHandler ItemDeselected;
 
         public PointF StartPoint { get => startPoint; set => startPoint = value; }
         public PointF EndPoint { get => endPoint; set => endPoint = value; }

@@ -23,7 +23,8 @@ namespace LabelDesigner.Entities
         SelectMode SelectMode { get; set; }
 
 
-        event EventHandler SelectedItemEvent;
+        event EventHandler ItemSelected;
+        event EventHandler ItemDeselected;
         event EventHandler<Anchor> CursorChangeRequested;
         abstract IGraphic GetInstance(PointF point);
         IGraphic BindEvent(EventHandler<PointF> handler) {return this;}

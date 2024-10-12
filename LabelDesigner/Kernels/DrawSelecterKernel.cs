@@ -3,10 +3,11 @@ using LabelDesigner.GraphicManager;
 
 namespace LabelDesigner.Kernels
 {
-    public class DrawSelecterKernel(Control ctrl, IList<Entities.IGraphic> graphics) : IKernel
+    public class DrawSelecterKernel(Control ctrl, IList<Entities.IGraphic> graphics , IDrawSelecterNotify drawSelecterNotify) : IKernel
     {
         public Control _ctrl { get; } = ctrl;
         public IList<IGraphic> _graphics { get; } = graphics;
+        public IDrawSelecterNotify _drawSelecterNotify { get; } = drawSelecterNotify;
 
         public IKernel Initialize()
         {
@@ -15,9 +16,19 @@ namespace LabelDesigner.Kernels
 
         public IKernel Start()
         {
-            _ctrl.MouseDown += _ctrl_MouseDown;
             _ctrl.MouseMove += _ctrl_MouseMove;
+            _drawSelecterNotify.DrawSelecterRequested += _drawSelecterNotify_DrawSelecterRequested;
             return this;
+        }
+
+        private void _drawSelecterNotify_DrawSelecterRequested(object? sender, DrawSelecterRequestedArgs e)
+        {
+            if (e.DrawSelecter == DrawSelecter.Yes && !(Control.ModifierKeys == Keys.Control))
+            {
+                SelecterRectangle.DrawSelect = true;
+                SelecterRectangle.SetStartPoint(e.MouseLocation);
+                SelecterRectangle.SetLastPoint(e.MouseLocation);
+            }
         }
 
         private void _ctrl_MouseMove(object? sender, MouseEventArgs e)
@@ -28,29 +39,12 @@ namespace LabelDesigner.Kernels
             _ctrl.Invalidate();
         }
 
-        private void _ctrl_MouseDown(object? sender, MouseEventArgs e)
-        {
-            
-            if (!_graphics.Any(n=> n.IsSelected) && !(Control.ModifierKeys == Keys.Control))
-            {
-                PointF mousePositionAffected = GraphicCalculation.CalcuatePosition(e.Location);
-                SelecterRectangle.DrawSelect = true;
-                SelecterRectangle.SetStartPoint(mousePositionAffected);
-                SelecterRectangle.SetLastPoint(mousePositionAffected);
-            }       
-        }
-
         public IKernel Stop()
         {
-            _ctrl.MouseDown -= _ctrl_MouseDown;
             _ctrl.MouseMove -= _ctrl_MouseMove;
+            _drawSelecterNotify.DrawSelecterRequested -= _drawSelecterNotify_DrawSelecterRequested;
             return this;
         }
-    }
-
-    public interface IDrawSelecterKernels : IKernel
-    {
-        void MouseEventHandler(object sender, MouseEventArgs e);
     }
 
 }

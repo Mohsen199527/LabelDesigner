@@ -1,12 +1,16 @@
 ﻿using DevExpress.Utils.Extensions;
 using LabelDesigner.Entities;
 using LabelDesigner.GraphicManager;
+
 namespace LabelDesigner.Kernels
 {
-    public class SelectElementKernel(Control ctrl, IList<IGraphic> graphics) : IKernel
+    public class SelectElementKernel(Control ctrl, IList<IGraphic> graphics , IEventBroker eventBroker) : IKernel , IDrawSelecterNotify
     {
         public Control _ctrl { get; } = ctrl;
         public IList<IGraphic> _graphics { get; } = graphics;
+        public IEventBroker _eventBroker { get; } = eventBroker;
+
+        public event EventHandler<DrawSelecterRequestedArgs>? DrawSelecterRequested;
 
         public IKernel Initialize()
         {
@@ -41,17 +45,22 @@ namespace LabelDesigner.Kernels
             _ctrl.MouseDown -= _ctrl_MouseDown;
             return this;
         }
-
+        //add manager for each type where work as notifier for UI controls to be enable or disable
+        //based on if has one selected
         private void HandleSingleSelection(PointF mousePosition)
         {
+            DrawSelecter drawSelecter = DrawSelecter.Yes;
             _graphics.ForEach(graph =>
             {
                 if (graph.Contains(mousePosition))
                 {
                     graph.PreviusPoint = mousePosition;
+                    drawSelecter = DrawSelecter.No;
                 }
                 graph.SelectMode = SelectMode.Single;
             });
+            _eventBroker.InvokeSelectionSetting();
+            DrawSelecterRequested?.Invoke(this,new DrawSelecterRequestedArgs(drawSelecter, mousePosition));
         }
 
         private void HandleGroupingSelection(PointF mousePosition)

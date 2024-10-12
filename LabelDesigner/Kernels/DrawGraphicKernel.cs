@@ -1,4 +1,6 @@
-﻿using LabelDesigner.Entities;
+﻿using DevExpress.CodeParser;
+using DevExpress.Pdf.Native.BouncyCastle.Asn1.X509.Qualified;
+using LabelDesigner.Entities;
 using LabelDesigner.GraphicManager;
 namespace LabelDesigner.Kernels
 {
@@ -51,6 +53,10 @@ namespace LabelDesigner.Kernels
             {
                 var _instance = graphicInstance.GetInstance(point);
                 _instance.CursorChangeRequested += CursorChangeRequested;
+                //ItemSelected(_instance);
+                //create custom event where called BindingEvent
+                //and use to bind event from ui with object 
+                
                 return _instance;
             }
             return null;
@@ -74,5 +80,27 @@ namespace LabelDesigner.Kernels
                     break;
             }
         }
+
+
+        //switch statement to bind specific event with right object 
+        private void ItemSelected(IGraphic graphic)
+        {
+            switch (_type!.Name)
+            {
+                case nameof(cText):
+                    //graphic.ItemSelected += ((IItemSelected)_notifier).ItemSelectedHandler;
+                    //graphic.ItemDeselected += ((IItemSelected)_notifier).ItemDeselectedHandler;
+                    break;
+                case nameof(cLine):
+
+                    break;
+                case nameof(cRectangle):
+
+                    break;
+                default:
+                    break;
+            }
+        }
+
     }
 }

@@ -12,8 +12,9 @@ namespace LabelDesigner.Entities
     {
 
         public event EventHandler<PointF>? TextChangeEventHandler;
-        public event EventHandler SelectedItemEvent;
+        public event EventHandler ItemSelected;
         public event EventHandler<Anchor> CursorChangeRequested;
+        public event EventHandler ItemDeselected;
 
         private string? text;
         private float width = 0;
@@ -159,7 +160,7 @@ namespace LabelDesigner.Entities
                     this.Mode = Mode.Move;
                 }
             }
-            if (IsSelected) { SelectedItemEvent?.Invoke(this, new EventArgs()); }
+            if (IsSelected) { ItemSelected?.Invoke(this, EventArgs.Empty); } else { ItemDeselected?.Invoke(this, EventArgs.Empty); }
             return IsSelected;
         }
         PointF ltp, rtp, lbp, rbp;
