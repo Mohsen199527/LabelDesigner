@@ -33,7 +33,7 @@ namespace LabelDesigner.Kernels
 
         private void _ctrl_MouseMove(object? sender, MouseEventArgs e)
         {
-            PointF mousePositionAffected = GraphicCalculation.CalcuatePosition(e.Location);
+            PointF mousePositionAffected = GraphicCalculation.CalculatePosition(e.Location);
             SelecterRectangle.SetLastPoint(mousePositionAffected);
             SelecterRectangle.Detect(_graphics);
             _ctrl.Invalidate();

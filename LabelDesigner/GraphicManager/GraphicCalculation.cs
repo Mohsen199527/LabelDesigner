@@ -31,7 +31,7 @@ namespace LabelDesigner.GraphicManager
         /// </summary>
         /// <param name="point"></param>
         /// <returns></returns>
-        public static PointF CalcuatePosition(Point point)
+        public static PointF CalculatePosition(Point point)
         {
             float x, y;
             x = point.X / PanAndZoomManager.Zoom - PanAndZoomManager.FocusPoint.X;

@@ -25,7 +25,7 @@ namespace LabelDesigner.Kernels
 
         private void _ctrl_MouseDown(object? sender, MouseEventArgs e)
         {
-            PointF mousePositionAffected = GraphicCalculation.CalcuatePosition(e.Location);
+            PointF mousePositionAffected = GraphicCalculation.CalculatePosition(e.Location);
             if (e.Button == MouseButtons.Left && !(Control.ModifierKeys == Keys.Control))
             {
                 if (_graphics.Where(n=> n.SelectMode == SelectMode.Grouping ).All(n=> !n.Contains(mousePositionAffected)))

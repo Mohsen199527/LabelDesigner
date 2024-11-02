@@ -203,31 +203,16 @@ namespace LabelDesigner.Entities
             }
         }
 
-        //public string? BarcodeText
-        //{
-        //    get => _barcodeText;
-        //    set
-        //    {
-        //        if (_barcodeText != value)
-        //        {
-        //            _barcodeText = value;
-        //            BarCodeImage = BarCodeGenerator.GetImage(width: (int)Width , height: (int)Height , symbol: Symbolog, value);
-        //            OnPropertyChanged(nameof(BarcodeText));
-        //        }
-        //    }
-        //}
-
         public Symbol Symbolog
         {
             get  {
-                Debug.WriteLine($"Get : {_symbolog}");
                 return _symbolog; }
             set
             {
                 if (_symbolog != value)
                 {
                     _symbolog = value;
-                    BarCodeImage = BarCodeGenerator.GetImage(symbol: Symbolog, Text);
+                    BarCodeImage = BarCodeGenerator.GetImage(symbol: _symbolog, Text);
                     OnPropertyChanged(nameof(Symbolog));
                 }
             }
@@ -416,6 +401,7 @@ namespace LabelDesigner.Entities
                     this.Mode = Mode.Move;
                 }
             }
+            Debug.WriteLine($"selected barcode : {IsSelected}");
             return IsSelected;
         }
 
@@ -660,6 +646,8 @@ namespace LabelDesigner.Entities
             return true;
         }
 
+        public static cBarCode Empty = new cBarCode();
+
     }
 
     public class BarCodeGenerator 
@@ -729,7 +717,5 @@ namespace LabelDesigner.Entities
 
             return bitmap;
         }
-
     }
-
 }

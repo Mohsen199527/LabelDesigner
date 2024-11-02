@@ -2,6 +2,7 @@
 using DevExpress.XtraBars;
 using DevExpress.XtraBars.Ribbon;
 using DevExpress.XtraEditors;
+using DevExpress.XtraEditors.Repository;
 using LabelDesigner.Entities;
 using LabelDesigner.GraphicManager.Events;
 using LabelDesigner.UI_Models;
@@ -52,31 +53,41 @@ namespace LabelDesigner
 
         private void LoadBarCodeTypes()
         {
+            LoadBarCodeTypesToComboBox();
+            LoadBarCodeTypesToGallery();
+        }
+        private void LoadBarCodeTypesToComboBox() => repoCbBarcodeType.Items.AddRange(new string[]
+        {
+            "EAN128",
+            "EAN13"
+        });
+        private void LoadBarCodeTypesToGallery()
+        {
             galleryDropDown2.ShowCaption = false;
             GalleryItemGroup galleryItemGroup = new GalleryItemGroup();
             galleryDropDown2.Gallery.Groups.Add(galleryItemGroup);
             BarCodeTypeCollections.
                 GetBarcodeTypies().ForEach(brc =>
-            {
-                GalleryItem galleryItem = new();
-                galleryItem.Caption  = brc.TypeName;
-                galleryItem.Tag = brc.Symbol;
-                galleryItem.ImageOptions.Image = brc.Image;
-                galleryItemGroup.Items.Add(galleryItem);
-                galleryItem.ItemClick += (s, e) => 
-                { 
-                    ViewModel.UIBarcodeModel.UpdateBarCodeType((Symbol)((GalleryItem)s).Tag);
-                    var _gallary = (GalleryItem)s;
-                    galleryItemGroup.Items.
-                    Where(n=> n.Tag != _gallary.Tag).
-                    ForEach(g => { g.Checked = false; });
-                    _gallary.Checked = true;
-                    Bord.Invalidate();
-                    ViewModel.UICommandsModel.CreateBarCode(); 
-                };
-            });
+                {
+                    GalleryItem galleryItem = new();
+                    galleryItem.Caption = brc.TypeName;
+                    galleryItem.Tag = brc.Symbol;
+                    galleryItem.ImageOptions.Image = brc.Image;
+                    galleryItemGroup.Items.Add(galleryItem);
+                    galleryItem.ItemClick += (s, e) =>
+                    {
+                        SelectedBarcodeType.Symbol = (Symbol)((GalleryItem)s).Tag;
+                        //ViewModel.UIBarcodeModel.UpdateBarCodeType((Symbol)((GalleryItem)s).Tag);
+                        //var _gallary = (GalleryItem)s;
+                        //galleryItemGroup.Items.
+                        //Where(n => n.Tag != _gallary.Tag).
+                        //ForEach(g => { g.Checked = false; });
+                        //_gallary.Checked = true;
+                        Bord.Invalidate();
+                        ViewModel.UICommandsModel.CreateBarCode();
+                    };
+                });
         }
-
         private void InitEvent()
         {
             SetupCheckBoxes();
@@ -102,22 +113,50 @@ namespace LabelDesigner
             btnDecFont.ItemClick += (s, e) => { ViewModel.UITextModel.DecreaseFontSize(); Bord.Invalidate(); };
             txtPosX.EditValueChanged += (s, e) => Bord.Invalidate();
             txtPosY.EditValueChanged += (s, e) => Bord.Invalidate();
-            ViewModel.EventBroker.BarcodeGraphic_Selected += (s, e) => 
+            ViewModel.EventBroker.BarcodeGraphic_Selected += (s, e) =>
             {
-                var _itms = galleryDropDown2.Gallery?.Groups?.FirstOrDefault()?.Items;
-                _itms.ForEach(n => { 
-                        if(((Symbol)n.Tag) == ((IBarCode)s!).Symbolog)
-                        {
-                            n.Checked = true;
-                        }
-                        else
-                        {
-                            n.Checked = false;
-                        }
-                    });
+                switch (((IBarCode)s).Symbolog)
+                {
+                    case Symbol.EAN128:
+                        cbBarcodeType.EditValue = "EAN128";
+                        break;
+                    case Symbol.EAN13:
+                        cbBarcodeType.EditValue = "EAN13";
+                        break;
+                    default:
+                        break;
+                }
+                //var _itms = galleryDropDown2.Gallery?.Groups?.FirstOrDefault()?.Items;
+                //_itms.ForEach(n =>
+                //{
+
+                //    //    cbBarcodeType.Refresh();
+
+                //    //    //if( ((Symbol)n.Tag) == ((IBarCode)s!).Symbolog )
+                //    //    //    {
+                //    //    //        n.Checked = true;
+                //    //    //    }
+                //    //    //    else
+                //    //    //    {
+                //    //    //        n.Checked = false;
+                //    //    //    }
+                //    //});
+            };
+            cbBarcodeType.EditValueChanged += (s, e) =>
+            {
+                switch ((string)cbBarcodeType.EditValue)
+                {
+                    case "EAN13":
+                        ViewModel.UIBarcodeModel.UpdateBarCodeType(Symbol.EAN13);
+                        break;
+                    case "EAN128":
+                        ViewModel.UIBarcodeModel.UpdateBarCodeType(Symbol.EAN128);
+                        break;
+                    default:
+                        break;
+                }
             };
         }
-
 
         private void SetDoubleBuffered(Control control)
         {

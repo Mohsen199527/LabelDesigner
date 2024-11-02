@@ -32,19 +32,36 @@ namespace LabelDesigner.Kernels
 
         private void _ctrl_MouseDown(object? sender, MouseEventArgs e)
         {
-                foreach (RoundedTextBox rtb in _ctrl.Controls.OfType<RoundedTextBox>())
-                {
-                    rtb.Dispose();
-                    _ctrl.Controls.Remove(rtb);
-                }
-                _ctrl.Refresh();
-            if (e.Button == MouseButtons.Left && !(Control.ModifierKeys == Keys.Control) && _canDraw)
+            CleanupRoundedTextBoxes();
+
+            if (e.Button == MouseButtons.Left && Control.ModifierKeys != Keys.Control && _canDraw)
             {
-                PointF mousePositionAffected = GraphicCalculation.CalcuatePosition(e.Location);
-                _graphics?.Add(CreateGraphicInstance(_type , mousePositionAffected));
+                PointF mousePositionAffected = GraphicCalculation.CalculatePosition(e.Location);
+                HandleDrawing(mousePositionAffected);
                 _ctrl.Invalidate();
                 _canDraw = false;
             }
+        }
+
+        private void CleanupRoundedTextBoxes()
+        {
+            foreach (RoundedTextBox rtb in _ctrl.Controls.OfType<RoundedTextBox>().ToList())
+            {
+                rtb.Dispose();
+                _ctrl.Controls.Remove(rtb);
+            }
+            _ctrl.Refresh();
+        }
+
+        private void HandleDrawing(PointF mousePosition)
+        {
+            //bool isBarCodeType = _type?.Name == typeof(cBarCode).Name;
+            //bool noSelectedBarCode = !_graphics.OfType<cBarCode>().Any(n => n.IsSelected);
+
+            //if (!isBarCodeType || (isBarCodeType && noSelectedBarCode))
+            //{
+            //}
+                _graphics?.Add(CreateGraphicInstance(_type, mousePosition));
         }
 
         public IKernel Stop()

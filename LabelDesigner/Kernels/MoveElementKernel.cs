@@ -22,7 +22,7 @@ namespace LabelDesigner.Kernels
 
         private void _ctrl_MouseMove(object? sender, MouseEventArgs e)
         {
-            PointF mousePositionAffected = GraphicCalculation.CalcuatePosition(e.Location);
+            PointF mousePositionAffected = GraphicCalculation.CalculatePosition(e.Location);
             ProcessGraphicsUnderGrouping(SelectMode.Grouping, mousePositionAffected);
             ProcessGraphics(SelectMode.Single, mousePositionAffected);
             _ctrl.Invalidate();

@@ -128,11 +128,14 @@
             repositoryItemPopupContainerEdit1 = new DevExpress.XtraEditors.Repository.RepositoryItemPopupContainerEdit();
             lkpBarcodes = new DevExpress.XtraBars.BarEditItem();
             repolkpBarcode = new DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit();
+            cbBarcodeType = new DevExpress.XtraBars.BarEditItem();
+            repoCbBarcodeType = new DevExpress.XtraEditors.Repository.RepositoryItemComboBox();
             ribbonPage1 = new DevExpress.XtraBars.Ribbon.RibbonPage();
             FontGroupRibbon = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             FontGroupAlignmentRibbon = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             ribbonPageGroup3 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             ribbonPageGroup5 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
+            ribbonPageGroup4 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             ribbonPage2 = new DevExpress.XtraBars.Ribbon.RibbonPage();
             ribbonPageGroup2 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
             ribbonPageGroup1 = new DevExpress.XtraBars.Ribbon.RibbonPageGroup();
@@ -160,6 +163,7 @@
             ((System.ComponentModel.ISupportInitialize)repositoryItemPopupGalleryEdit1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemPopupContainerEdit1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)repolkpBarcode).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)repoCbBarcodeType).BeginInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemLookUpEdit1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemComboBox1).BeginInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemFontStyle1).BeginInit();
@@ -175,15 +179,15 @@
             ribbon.ApplicationButtonDropDownControl = applicationMenu1;
             ribbon.ApplicationButtonImageOptions.Image = (Image)resources.GetObject("ribbon.ApplicationButtonImageOptions.Image");
             ribbon.ExpandCollapseItem.Id = 0;
-            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbon.ExpandCollapseItem, ribbon.SearchEditItem, barButtonItem1, barButtonItem2, barButtonItem3, barButtonItem4, barButtonItem5, barButtonItem6, barButtonItem7, barButtonItem8, barSubItem1, barButtonItem9, barButtonItem10, barButtonItem11, barButtonItem12, barButtonGroup1, barButtonGroup2, btnBoldTextStyle, barButtonItem14, barButtonItem15, cbFont, barEditItem1, cbFontColor, barButtonItem16, barButtonItem17, barButtonItem18, barButtonItem19, btnLine, btnRectangle, barButtonItem22, ribbonGalleryBarItem1, btnFit, trkZoom, lkpPrinters, barEditItem3, barButtonItem20, btnPrint, barButtonItem23, barButtonItem24, btnText, lblMouseLocation, btnBarCode, chkBold, chkItalic, chkUnderline, btnIncFont, btnDecFont, chkLeftAlign, chkCenterAlign, chkRightAlign, chkJustifyAlign, barToggleSwitchItem1, txtPosX, txtPosY, barButtonGroup3, barMdiChildrenListItem1, barSubItem2, barButtonGroup4, barButtonItem13, barButtonItem21, barEditItem2, barEditItem4, barEditItem5, lkpBarcodes });
+            ribbon.Items.AddRange(new DevExpress.XtraBars.BarItem[] { ribbon.ExpandCollapseItem, ribbon.SearchEditItem, barButtonItem1, barButtonItem2, barButtonItem3, barButtonItem4, barButtonItem5, barButtonItem6, barButtonItem7, barButtonItem8, barSubItem1, barButtonItem9, barButtonItem10, barButtonItem11, barButtonItem12, barButtonGroup1, barButtonGroup2, btnBoldTextStyle, barButtonItem14, barButtonItem15, cbFont, barEditItem1, cbFontColor, barButtonItem16, barButtonItem17, barButtonItem18, barButtonItem19, btnLine, btnRectangle, barButtonItem22, ribbonGalleryBarItem1, btnFit, trkZoom, lkpPrinters, barEditItem3, barButtonItem20, btnPrint, barButtonItem23, barButtonItem24, btnText, lblMouseLocation, btnBarCode, chkBold, chkItalic, chkUnderline, btnIncFont, btnDecFont, chkLeftAlign, chkCenterAlign, chkRightAlign, chkJustifyAlign, barToggleSwitchItem1, txtPosX, txtPosY, barButtonGroup3, barMdiChildrenListItem1, barSubItem2, barButtonGroup4, barButtonItem13, barButtonItem21, barEditItem2, barEditItem4, barEditItem5, lkpBarcodes, cbBarcodeType });
             ribbon.Location = new Point(0, 0);
-            ribbon.MaxItemId = 81;
+            ribbon.MaxItemId = 82;
             ribbon.Name = "ribbon";
             ribbon.Pages.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPage[] { ribbonPage1, ribbonPage2 });
             ribbon.PopupShowMode = DevExpress.XtraBars.PopupShowMode.Inplace;
-            ribbon.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { repositoryItemLookUpEdit1, repositoryItemFontEdit1, repositoryItemComboBox1, repositoryItemDisplayFormat1, repositoryItemFontStyle1, repositoryItemLineSpacing1, repositoryItemHeightType1, repositoryItemColorEdit1, repositoryItemColorPickEdit1, repositoryItemZoomTrackBar1, repositoryItemLookUpEdit2, cbPrinters, repositoryItemTextEdit1, repositoryItemTextEdit2, repositoryItemButtonEdit1, repositoryItemPopupGalleryEdit1, repositoryItemPopupContainerEdit1, repolkpBarcode });
+            ribbon.RepositoryItems.AddRange(new DevExpress.XtraEditors.Repository.RepositoryItem[] { repositoryItemLookUpEdit1, repositoryItemFontEdit1, repositoryItemComboBox1, repositoryItemDisplayFormat1, repositoryItemFontStyle1, repositoryItemLineSpacing1, repositoryItemHeightType1, repositoryItemColorEdit1, repositoryItemColorPickEdit1, repositoryItemZoomTrackBar1, repositoryItemLookUpEdit2, cbPrinters, repositoryItemTextEdit1, repositoryItemTextEdit2, repositoryItemButtonEdit1, repositoryItemPopupGalleryEdit1, repositoryItemPopupContainerEdit1, repolkpBarcode, repoCbBarcodeType });
             ribbon.RibbonStyle = DevExpress.XtraBars.Ribbon.RibbonControlStyle.Office2007;
-            ribbon.Size = new Size(1116, 173);
+            ribbon.Size = new Size(1147, 173);
             ribbon.StatusBar = ribbonStatusBar;
             // 
             // applicationMenu1
@@ -755,9 +759,24 @@
             repolkpBarcode.NullText = "";
             repolkpBarcode.ValueMember = "typename";
             // 
+            // cbBarcodeType
+            // 
+            cbBarcodeType.Caption = "نوع الباركود";
+            cbBarcodeType.CaptionAlignment = DevExpress.Utils.HorzAlignment.Far;
+            cbBarcodeType.Edit = repoCbBarcodeType;
+            cbBarcodeType.EditWidth = 200;
+            cbBarcodeType.Id = 81;
+            cbBarcodeType.Name = "cbBarcodeType";
+            // 
+            // repoCbBarcodeType
+            // 
+            repoCbBarcodeType.AutoHeight = false;
+            repoCbBarcodeType.Buttons.AddRange(new DevExpress.XtraEditors.Controls.EditorButton[] { new DevExpress.XtraEditors.Controls.EditorButton(DevExpress.XtraEditors.Controls.ButtonPredefines.Combo) });
+            repoCbBarcodeType.Name = "repoCbBarcodeType";
+            // 
             // ribbonPage1
             // 
-            ribbonPage1.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { FontGroupRibbon, FontGroupAlignmentRibbon, ribbonPageGroup3, ribbonPageGroup5 });
+            ribbonPage1.Groups.AddRange(new DevExpress.XtraBars.Ribbon.RibbonPageGroup[] { FontGroupRibbon, FontGroupAlignmentRibbon, ribbonPageGroup3, ribbonPageGroup5, ribbonPageGroup4 });
             ribbonPage1.ImageOptions.SvgImage = (DevExpress.Utils.Svg.SvgImage)resources.GetObject("ribbonPage1.ImageOptions.SvgImage");
             ribbonPage1.Name = "ribbonPage1";
             reduceOperation1.Behavior = DevExpress.XtraBars.Ribbon.ReduceOperationBehavior.Single;
@@ -807,6 +826,12 @@
             ribbonPageGroup5.ItemLinks.Add(btnPrint);
             ribbonPageGroup5.Name = "ribbonPageGroup5";
             ribbonPageGroup5.Text = "طباعة";
+            // 
+            // ribbonPageGroup4
+            // 
+            ribbonPageGroup4.ItemLinks.Add(cbBarcodeType);
+            ribbonPageGroup4.Name = "ribbonPageGroup4";
+            ribbonPageGroup4.Text = "تفاصيل الباركود";
             // 
             // ribbonPage2
             // 
@@ -876,10 +901,10 @@
             ribbonStatusBar.ItemLinks.Add(trkZoom);
             ribbonStatusBar.ItemLinks.Add(barEditItem3);
             ribbonStatusBar.ItemLinks.Add(lblMouseLocation);
-            ribbonStatusBar.Location = new Point(0, 644);
+            ribbonStatusBar.Location = new Point(0, 646);
             ribbonStatusBar.Name = "ribbonStatusBar";
             ribbonStatusBar.Ribbon = ribbon;
-            ribbonStatusBar.Size = new Size(1116, 24);
+            ribbonStatusBar.Size = new Size(1147, 22);
             // 
             // Bord
             // 
@@ -890,14 +915,14 @@
             Bord.Dock = DockStyle.Fill;
             Bord.Location = new Point(0, 173);
             Bord.Name = "Bord";
-            Bord.Size = new Size(1116, 471);
+            Bord.Size = new Size(1147, 473);
             Bord.TabIndex = 2;
             // 
             // Main_frm
             // 
             AutoScaleDimensions = new SizeF(6F, 13F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1116, 668);
+            ClientSize = new Size(1147, 668);
             Controls.Add(Bord);
             Controls.Add(ribbonStatusBar);
             Controls.Add(ribbon);
@@ -922,6 +947,7 @@
             ((System.ComponentModel.ISupportInitialize)repositoryItemPopupGalleryEdit1).EndInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemPopupContainerEdit1).EndInit();
             ((System.ComponentModel.ISupportInitialize)repolkpBarcode).EndInit();
+            ((System.ComponentModel.ISupportInitialize)repoCbBarcodeType).EndInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemLookUpEdit1).EndInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemComboBox1).EndInit();
             ((System.ComponentModel.ISupportInitialize)repositoryItemFontStyle1).EndInit();
@@ -1029,5 +1055,8 @@
         private DevExpress.XtraBars.BarEditItem lkpBarcodes;
         private DevExpress.XtraEditors.Repository.RepositoryItemLookUpEdit repolkpBarcode;
         private DevExpress.XtraBars.Ribbon.GalleryDropDown galleryDropDown2;
+        private DevExpress.XtraBars.Ribbon.RibbonPageGroup ribbonPageGroup4;
+        private DevExpress.XtraBars.BarEditItem cbBarcodeType;
+        private DevExpress.XtraEditors.Repository.RepositoryItemComboBox repoCbBarcodeType;
     }
 }

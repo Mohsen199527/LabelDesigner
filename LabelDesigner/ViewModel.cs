@@ -150,13 +150,16 @@ namespace LabelDesigner
                         GraphicPosition_Selected?.Invoke(_graphic, EventArgs.Empty);
                         TextGraphic_Selected?.Invoke(cText.Empty, false);
                         LineGraphic_Selected?.Invoke((cLine)_graphic, EventArgs.Empty);
+                        BarcodeGraphic_Selected?.Invoke(cBarCode.Empty, EventArgs.Empty);
                         break;
                     case nameof(cRectangle):
                         GraphicPosition_Selected?.Invoke(_graphic, EventArgs.Empty);
                         TextGraphic_Selected?.Invoke(cText.Empty, false);
+                        BarcodeGraphic_Selected?.Invoke(cBarCode.Empty, EventArgs.Empty);
                         RectangleGraphics_Selected?.Invoke((cRectangle)_graphic, EventArgs.Empty);
                         break;
                     case nameof(cText):
+                        BarcodeGraphic_Selected?.Invoke(cBarCode.Empty, EventArgs.Empty);
                         GraphicPosition_Selected?.Invoke(_graphic, EventArgs.Empty);
                         TextGraphic_Selected?.Invoke((cText)_graphic, true);
                         break;
@@ -165,6 +168,7 @@ namespace LabelDesigner
                         TextGraphic_Selected?.Invoke(cText.Empty, false);
                         break;
                     default:
+                        BarcodeGraphic_Selected?.Invoke(cBarCode.Empty, EventArgs.Empty);
                         TextGraphic_Selected?.Invoke(cText.Empty, false);
                         break;
                 }
