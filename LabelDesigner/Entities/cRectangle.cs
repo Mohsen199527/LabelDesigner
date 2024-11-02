@@ -1,11 +1,11 @@
 ﻿using System.Drawing.Drawing2D;
-using System.Net;
 
 namespace LabelDesigner.Entities
 {
     public class cRectangle : 
         IRectangle,
         IGraphic,
+        IRotate,
         IHandles
     {
         private bool isSelected;
@@ -51,7 +51,11 @@ namespace LabelDesigner.Entities
         public PointF LeftTopPoint
         {
             get => leftTopPoint;
-            set => leftTopPoint = value;
+            set 
+            { 
+                leftTopPoint = value;
+                
+            }
         }
         public SelectMode SelectMode { get; set; }
         public PointF Center => PointF.Empty;
@@ -69,6 +73,13 @@ namespace LabelDesigner.Entities
                 return _rect;
             }
         }
+
+        public DrawingMode DrawingMode { get; set; } = DrawingMode.Solid;
+        private int _x = 0;
+        private int _y = 0;
+        public int X { get => (int)LeftTopPoint.X; set => _x = value; }
+        public int Y { get => (int)LeftTopPoint.Y; set => _y = value; }
+        public PointF OffsetWithRotate { get; set; }
 
         public cRectangle()
         {

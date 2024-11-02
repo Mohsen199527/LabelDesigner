@@ -1,22 +1,26 @@
-﻿using System.Diagnostics;
+﻿using System.ComponentModel;
+using System.Diagnostics;
 using System.Drawing.Drawing2D;
-using System.Net;
-using System.Numerics;
+using System.Runtime.CompilerServices;
 namespace LabelDesigner.Entities
 {
     public class cText : 
         IGraphic,
         IHandles,
         IText,
-        IRectangle
+        IRectangle,
+        IRotate,
+        INotifyPropertyChanged
     {
 
-        public event EventHandler<PointF>? TextChangeEventHandler;
+
         public event EventHandler ItemSelected;
         public event EventHandler<Anchor> CursorChangeRequested;
         public event EventHandler ItemDeselected;
+        public event PropertyChangedEventHandler? PropertyChanged;
+        public event EventHandler<PointF>? TextChangeEventHandler;
 
-        private string? text;
+        private string? text = "Tahoma";
         private float width = 0;
         private float height = 0;
         private bool isSelected;
@@ -28,8 +32,12 @@ namespace LabelDesigner.Entities
         private PointF offset;
         private PointF previusPoint;
         private float rotateDegree;
-        public float Width { get => ((Text?.Length ?? 0) * 12f) * (FontSize / 16.0f); set => width = value; }
-        public float Height { get => 24 * (FontSize / 16.0f); set => height = value; }
+        private float fontSize = 18;
+        private bool bold;
+        private bool italic;
+        private bool underLine;
+        public float Width { get => width; set => width = value; }
+        public float Height { get => height; set => height = value; }
         public bool IsSelected { get => isSelected; set => isSelected = value; }
         public bool UnderGrouping { get; set; }
         public PointF PreviusPoint
@@ -42,7 +50,7 @@ namespace LabelDesigner.Entities
             {
                 if (previusPoint.X != value.X || previusPoint.Y != value.Y)
                 {
-                    previusPoint = value;
+                    previusPoint = value;                  
                 }
             }
         }
@@ -63,7 +71,7 @@ namespace LabelDesigner.Entities
         public Anchor Anchor { get; set; }
         public Mode Mode { get; set; }
         public IList<Handle> Handles { get; set; } = new List<Handle>();
-        public string? Text { get => text ?? ""; set => text = value; }
+        public string? Text { get => text ?? ""; set => text = value; } 
         public float RotateDegree
         {
             get
@@ -78,7 +86,17 @@ namespace LabelDesigner.Entities
                 }
             }
         }
-        public PointF LeftTopPoint { get => leftTopPoint; set => leftTopPoint = value; }
+        public PointF LeftTopPoint 
+        { 
+            get => leftTopPoint; 
+            set 
+            { 
+                leftTopPoint = value;
+                OnPropertyChanged(); 
+                OnPropertyChanged(nameof(X));
+                OnPropertyChanged(nameof(Y));
+            } 
+        }
         public PointF LeftBottomPoint { get => leftBottomPoint; set => leftBottomPoint = value; }
         public PointF RightTopPoint { get => rightTopPoint; set => rightTopPoint = value; }
         public PointF RightBottomPoint { get => rightBottomPoint; set => rightBottomPoint = value; }
@@ -89,12 +107,74 @@ namespace LabelDesigner.Entities
         public bool IsSingleLine => LineMode == LineModes.SingleLine;
 
         public LineModes LineMode { get; set; }
-        public float FontSize { get; set; } = 18;
-        public string FontFamily { get; set; } = "Tahoma";
-        public bool Bold { get; set; }
-        public bool UnderLine { get; set; }
-        public bool Italic { get; set; }
-        public Color Color { get; set; }
+        public float FontSize 
+        { 
+            get => fontSize;
+            set
+            {
+                if (fontSize != value)
+                {
+                    fontSize = value;
+                    OnPropertyChanged();
+                }
+            }
+        } 
+        private string _fontFamily = "Tahoma";
+        public string FontFamily 
+        { 
+          get => _fontFamily; 
+          set 
+            { 
+                _fontFamily = value;
+                OnPropertyChanged(); 
+            } 
+        }
+        public bool Bold 
+        {
+            get => bold;
+            set
+            {
+                if (bold != value)
+                {
+                    bold = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public bool UnderLine 
+        {
+            get => underLine;
+            set
+            {
+                if (underLine != value)
+                {
+                    underLine = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        public bool Italic 
+        {
+            get => italic;
+            set
+            {
+                if (italic != value)
+                {
+                    italic = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+        private Color _color = Color.Red;
+        public Color Color 
+        { 
+            get => _color;
+            set
+            {
+                _color = value;
+                OnPropertyChanged();
+            }
+        }
         public StringAlignment StringAlignment { get; set; }
         public SelectMode SelectMode { get; set; }
 
@@ -110,6 +190,45 @@ namespace LabelDesigner.Entities
                 _rect = new RectangleF(_x, _y, _width, _height);
                 return _rect;
             }
+        }
+
+        public DrawingMode DrawingMode { get; set; } = DrawingMode.Fill;
+        public int X 
+        { 
+            get => (int)LeftTopPoint.X; 
+            set 
+            {   
+                OffsetPointsX(value); 
+                OnPropertyChanged(); 
+            } 
+        }
+        public int Y 
+        { 
+            get => (int)LeftTopPoint.Y;
+            set 
+            { 
+                OffsetPointsY(value); 
+                OnPropertyChanged(); 
+            } 
+        }
+
+        public PointF OffsetWithRotate { get; set; }
+
+        public void OffsetPointsX(int valueOffset)
+        {
+            float _valX_offset = valueOffset - LeftTopPoint.X;
+            LeftTopPoint = new PointF(leftTopPoint.X + _valX_offset, leftTopPoint.Y);
+            RightTopPoint = new PointF(rightTopPoint.X + _valX_offset , rightTopPoint.Y); 
+            RightBottomPoint = new PointF(rightBottomPoint.X + _valX_offset, rightBottomPoint.Y);
+            LeftBottomPoint = new PointF(leftBottomPoint.X + _valX_offset, leftBottomPoint.Y);
+        }
+        public void OffsetPointsY(int valueOffset)
+        {
+            float _valY_offset = valueOffset - LeftTopPoint.Y;
+            LeftTopPoint = new PointF(leftTopPoint.X , leftTopPoint.Y + _valY_offset);
+            RightTopPoint = new PointF(rightTopPoint.X , rightTopPoint.Y + _valY_offset);
+            RightBottomPoint = new PointF(rightBottomPoint.X , rightBottomPoint.Y + _valY_offset);
+            LeftBottomPoint = new PointF(leftBottomPoint.X , leftBottomPoint.Y + _valY_offset);
         }
 
         public cText(string? text, PointF startPoint, LineModes lineMode = LineModes.SingleLine)
@@ -211,7 +330,7 @@ namespace LabelDesigner.Entities
             g.PixelOffsetMode = PixelOffsetMode.HighQuality;
             g.TextRenderingHint = System.Drawing.Text.TextRenderingHint.AntiAliasGridFit;
 
-            using (Brush brush = new SolidBrush(Color.Red))
+            using (Brush brush = new SolidBrush(Color))
             {
                 RectangleF _rect = new RectangleF(LeftTopPoint, new SizeF(Width, Height));
                 PointF center = LeftTopPoint;
@@ -219,6 +338,8 @@ namespace LabelDesigner.Entities
                 g.TranslateTransform(LeftTopPoint.X, LeftTopPoint.Y);
                 g.RotateTransform(RotateDegree);
                 g.TranslateTransform(-LeftTopPoint.X, -LeftTopPoint.Y);
+                SizeF _size = g.MeasureString(Text, new Font(FontFamily, FontSize, FontStyle.Bold));
+                Width = _size.Width; Height = _size.Height;
                 g.DrawString(Text, new Font(FontFamily, FontSize, FontStyle.Bold), brush,
                   LeftTopPoint);
                 if (IsSelected)
@@ -234,11 +355,9 @@ namespace LabelDesigner.Entities
 
         private bool IsNear(PointF p, PointF p1, PointF p2)
         {
-            Debug.WriteLine($"{p} p1:{p1} p2{p2}");
             const double tolerance = 3;
             double distance = Math.Abs((p2.Y - p1.Y) * p.X - (p2.X - p1.X) * p.Y + p2.X * p1.Y - p2.Y * p1.X) /
                               Math.Sqrt(Math.Pow(p2.Y - p1.Y, 2) + Math.Pow(p2.X - p1.X, 2));
-            Debug.WriteLine(distance);
             var isWithinBounds =
                 ((p1.Y - 3 <= p.Y && p2.Y + 3 >= p.Y) || (p1.Y + 3 >= p.Y && p2.Y - 3 <= p.Y)) && ((p1.X - 3 <= p.X && p2.X + 3 >= p.X) || (p1.X + 3 >= p.X && p2.X - 3 <= p.X));
             return (distance <= tolerance) && isWithinBounds;
@@ -268,10 +387,10 @@ namespace LabelDesigner.Entities
         {
             if (Mode.Move == this.Mode)
             {
-                leftTopPoint = new PointF(leftTopPoint.X + Offset.X, leftTopPoint.Y + Offset.Y);
-                rightTopPoint = new PointF(leftTopPoint.X + Width + Offset.X, leftTopPoint.Y + Offset.Y);
-                rightBottomPoint = new PointF(leftTopPoint.X + Width + Offset.X, leftTopPoint.Y + Height + Offset.Y);
-                leftBottomPoint = new PointF(leftTopPoint.X + Offset.X, leftTopPoint.Y + Height + Offset.Y);
+                LeftTopPoint = new PointF(leftTopPoint.X + Offset.X, leftTopPoint.Y + Offset.Y);
+                RightTopPoint = new PointF(leftTopPoint.X + Width + Offset.X, leftTopPoint.Y + Offset.Y);
+                RightBottomPoint = new PointF(leftTopPoint.X + Width + Offset.X, leftTopPoint.Y + Height + Offset.Y);
+                LeftBottomPoint = new PointF(leftTopPoint.X + Offset.X, leftTopPoint.Y + Height + Offset.Y);
             }
             return this;
         }
@@ -301,7 +420,6 @@ namespace LabelDesigner.Entities
         public bool IsDoubleClickOn(PointF point)
         {
             Mode = Mode.None;
-            FontSize = 48.0f;
             TextChangeEventHandler?.Invoke(this, point);
             return true;
         }
@@ -327,26 +445,40 @@ namespace LabelDesigner.Entities
             LeftBottomPoint = new PointF(LeftTopPoint.X, LeftTopPoint.Y + _height);
         }
 
-  
+        private void OnPropertyChanged([CallerMemberName] string PropName = "")
+        {
+            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(PropName));
+        }
 
+  
+        public static cText Empty = new cText();
+
+    }
+
+    public static class cTextExtension
+    {
+        public static cText OffsetPoints(this cText ctext , int offsetValue)
+        {
+            //ctext.
+            return ctext;
+        }
     }
 
     public static class PointExtension
     {
-        public static Point PointWithRotate(this IRectangle rectangle, Point point, int width, int height)
+        public static Point PointWithRotate(this IRotate _rotate, Point point, int width, int height)
         {
-            double angleInRadians = rectangle.RotateDegree * (Math.PI / 180);
+            double angleInRadians = _rotate.RotateDegree * (Math.PI / 180);
             double cosTheta = Math.Cos(angleInRadians);
             double sinTheta = Math.Sin(angleInRadians);
 
             int xPrime = (int)(cosTheta * point.X - sinTheta * point.Y);
             int yPrime = (int)(sinTheta * point.X + cosTheta * point.Y);
-            Debug.WriteLine(xPrime); Debug.WriteLine(yPrime);
-            if (rectangle.RotateDegree == 0)
+            if (_rotate.RotateDegree == 0)
             {
                 return new Point(xPrime, yPrime);
             }
-            else if (rectangle.RotateDegree == 180)
+            else if (_rotate.RotateDegree == 180)
             {
                 return new Point(Math.Abs(xPrime) + width * 0, Math.Abs(yPrime) + height * 0);
             }
@@ -402,10 +534,6 @@ namespace LabelDesigner.Entities
         {
             // Convert the angle to radians
             float angleInRadians = angleInDegrees * (float)Math.PI / 180f;
-
-            Debug.WriteLine($"Handle Point");
-            Debug.WriteLine($"{point}, {rect.Location}");
-
             // Translate point to origin
             float cx = (rect.Location.X + (rect.Location.X + rect.Width)) / 2;
             float cy = (rect.Location.Y + (rect.Location.Y + rect.Height)) / 2;

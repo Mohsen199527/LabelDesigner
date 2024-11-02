@@ -6,20 +6,12 @@ using System.Threading.Tasks;
 
 namespace LabelDesigner.Entities
 {
-    public interface IText
+    public interface IText : ISettingFont , ITextField
     {
-        string? Text { get; set; }
         bool IsSingleLine { get; }
         LineModes LineMode { get; set; }
-        float FontSize { get; set; }
-        string FontFamily { get; set; }
-        bool Bold { get; set; }
-        bool UnderLine { get; set; }
-        bool Italic { get; set; }
-        Color Color { get; set; }
-        StringAlignment StringAlignment { get; set; }
-        bool IsDoubleClickOn(PointF point);
         void UpdateSize();
+
 
     }
     public enum LineModes
@@ -28,5 +20,11 @@ namespace LabelDesigner.Entities
         MultiLine = 2,
     }
 
+    public interface ITextField
+    {
+        string? Text { get; set; }
+        bool IsDoubleClickOn(PointF point);
+        public event EventHandler<PointF>? TextChangeEventHandler;
+    }
 
 }

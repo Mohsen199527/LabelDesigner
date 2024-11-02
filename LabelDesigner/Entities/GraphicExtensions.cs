@@ -1,12 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Input;
-
-namespace LabelDesigner.Entities
+﻿namespace LabelDesigner.Entities
 {
     public static class GraphicExtensions
     {
@@ -16,7 +8,12 @@ namespace LabelDesigner.Entities
             if (g.IsSelected)
             {
             g.Offset = new PointF(currentPoint.X - g.PreviusPoint.X,
-                                 currentPoint.Y - g.PreviusPoint.Y);
+                                  currentPoint.Y - g.PreviusPoint.Y);
+            if (g is IRotate _rotate)
+                {
+                    _rotate.OffsetWithRotate = new PointF(currentPoint.RotatePoint(g.Center, -((IRotate)g).RotateDegree).X - g.PreviusPoint.RotatePoint(g.Center, -((IRotate)g).RotateDegree).X,
+                    currentPoint.RotatePoint(g.Center, -((IRotate)g).RotateDegree).Y - g.PreviusPoint.RotatePoint(g.Center, -((IRotate)g).RotateDegree).Y);
+                }
             }
             return g;
         }

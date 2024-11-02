@@ -1,14 +1,16 @@
-﻿using DevExpress.CodeParser;
-using DevExpress.Pdf.Native.BouncyCastle.Asn1.X509.Qualified;
+﻿using LabelDesigner.Components;
 using LabelDesigner.Entities;
 using LabelDesigner.GraphicManager;
+using LabelDesigner.GraphicManager.Events;
 namespace LabelDesigner.Kernels
 {
-    public class DrawGraphicKernel(Control ctrl, IModeChangeNotifier notifier , IList<IGraphic> graphics) : IKernel
+    public class DrawGraphicKernel(Control ctrl, IDrawRequest notifier ,IEventBroker eventBroker ,  IList<IGraphic> graphics) : IKernel
     {
         private Control _ctrl { get; } = ctrl;
-        public IModeChangeNotifier _notifier { get; } = notifier;
+        public IDrawRequest _notifier { get; } = notifier;
+        public IEventBroker _eventBroker { get; } = eventBroker;
         private IList<IGraphic> _graphics { get; } = graphics;
+        private RoundedTextBox _roundedTextBox;
         private Type? _type;
         private bool _canDraw = false;
 
@@ -30,7 +32,13 @@ namespace LabelDesigner.Kernels
 
         private void _ctrl_MouseDown(object? sender, MouseEventArgs e)
         {
-            if(e.Button == MouseButtons.Left && !(Control.ModifierKeys == Keys.Control) && _canDraw)
+                foreach (RoundedTextBox rtb in _ctrl.Controls.OfType<RoundedTextBox>())
+                {
+                    rtb.Dispose();
+                    _ctrl.Controls.Remove(rtb);
+                }
+                _ctrl.Refresh();
+            if (e.Button == MouseButtons.Left && !(Control.ModifierKeys == Keys.Control) && _canDraw)
             {
                 PointF mousePositionAffected = GraphicCalculation.CalcuatePosition(e.Location);
                 _graphics?.Add(CreateGraphicInstance(_type , mousePositionAffected));
@@ -53,10 +61,14 @@ namespace LabelDesigner.Kernels
             {
                 var _instance = graphicInstance.GetInstance(point);
                 _instance.CursorChangeRequested += CursorChangeRequested;
+
                 //ItemSelected(_instance);
                 //create custom event where called BindingEvent
                 //and use to bind event from ui with object 
-                
+                if (_instance is ITextField _txt)
+                {
+                    _txt.TextChangeEventHandler += IText_TextChanged;
+                }
                 return _instance;
             }
             return null;
@@ -81,25 +93,18 @@ namespace LabelDesigner.Kernels
             }
         }
 
-
-        //switch statement to bind specific event with right object 
-        private void ItemSelected(IGraphic graphic)
+        public void IText_TextChanged(object? sender, PointF e)
         {
-            switch (_type!.Name)
+            var _point1 = new Point((int)((e.X + PanAndZoomManager.FocusPoint.X) * PanAndZoomManager.Zoom), (int)((e.Y + PanAndZoomManager.FocusPoint.Y) * PanAndZoomManager.Zoom));
+            _roundedTextBox = new RoundedTextBox((ITextField)sender!, size: new Size(200, 50))
             {
-                case nameof(cText):
-                    //graphic.ItemSelected += ((IItemSelected)_notifier).ItemSelectedHandler;
-                    //graphic.ItemDeselected += ((IItemSelected)_notifier).ItemDeselectedHandler;
-                    break;
-                case nameof(cLine):
+                Location = new Point((int)_point1.X, (int)_point1.Y),
+                Parent = _ctrl
+            };
 
-                    break;
-                case nameof(cRectangle):
-
-                    break;
-                default:
-                    break;
-            }
+            _roundedTextBox.Invalidate();
+            _ctrl.Controls.Add(_roundedTextBox);
+            _eventBroker.RoundedTextBox_Invoking(_roundedTextBox);
         }
 
     }

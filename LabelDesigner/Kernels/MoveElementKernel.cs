@@ -46,9 +46,9 @@ namespace LabelDesigner.Kernels
                      .SetPreviusPoint(mousePositionAffected)
                      .Move(mousePositionAffected);
 
-                if (graph is IRectangle rectangle)
+                if (graph is IRotate _rotate)
                 {
-                    rectangle.Rotate(mousePositionAffected);
+                    _rotate.Rotate(mousePositionAffected);
                 }
             }
         }
@@ -65,9 +65,9 @@ namespace LabelDesigner.Kernels
                      .SetPreviusPoint(mousePositionAffected)
                      .Move(mousePositionAffected);
 
-                if (graph is IRectangle rectangle)
+                if (graph is IRotate _rotate)
                 {
-                    rectangle.Rotate(mousePositionAffected);
+                    _rotate.Rotate(mousePositionAffected);
                 }
             }
         }

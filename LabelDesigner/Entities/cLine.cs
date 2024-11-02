@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Drawing;
-using System.Drawing.Drawing2D;
-using System.Linq;
+﻿using System.Drawing.Drawing2D;
 
 namespace LabelDesigner.Entities
 {
@@ -47,6 +42,12 @@ namespace LabelDesigner.Entities
             }
         }
         public SelectMode SelectMode { get; set; }
+        public DrawingMode DrawingMode { get; set; } = DrawingMode.Fill;
+        private int _x = 0;
+        private int _y = 0;
+        public int X { get => (int)StartPoint.X; set => _x = value; }
+        public int Y { get => (int)StartPoint.Y; set => _y = value; }
+        public PointF OffsetWithRotate { get; set; }
 
         public cLine()
         {

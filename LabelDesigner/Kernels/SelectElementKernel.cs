@@ -37,6 +37,15 @@ namespace LabelDesigner.Kernels
                     HandleGroupingSelection(mousePositionAffected);
                 }
             }
+            if(e.Clicks > 1)
+            {
+                foreach (ITextField itxt in _graphics.Where(n => n.Contains(mousePositionAffected)).OfType<ITextField>())
+                {
+                    itxt.IsDoubleClickOn(mousePositionAffected);
+                    _ctrl.Invalidate();
+                }
+            }
+            _eventBroker.InvokeSelectionSetting();
             _ctrl.Invalidate();
         }
 
@@ -45,8 +54,7 @@ namespace LabelDesigner.Kernels
             _ctrl.MouseDown -= _ctrl_MouseDown;
             return this;
         }
-        //add manager for each type where work as notifier for UI controls to be enable or disable
-        //based on if has one selected
+
         private void HandleSingleSelection(PointF mousePosition)
         {
             DrawSelecter drawSelecter = DrawSelecter.Yes;
@@ -59,7 +67,7 @@ namespace LabelDesigner.Kernels
                 }
                 graph.SelectMode = SelectMode.Single;
             });
-            _eventBroker.InvokeSelectionSetting();
+            //_eventBroker.InvokeSelectionSetting();
             DrawSelecterRequested?.Invoke(this,new DrawSelecterRequestedArgs(drawSelecter, mousePosition));
         }
 

@@ -1,4 +1,6 @@
-﻿using DevExpress.Utils.Extensions;
+﻿using DevExpress.Data.Helpers;
+using DevExpress.Utils.Extensions;
+using LabelDesigner.Components;
 using LabelDesigner.Entities;
 using LabelDesigner.GraphicManager;
 using LabelDesigner.GraphicManager.Events;
@@ -9,14 +11,16 @@ namespace LabelDesigner.Kernels
     {
         private cLabel _label { get; }
         private IList<IGraphic> _graphics { get; }
+        public IEventBroker _eventBroker { get; }
         private Control _ctrl { get; }
 
 
-        public DrawingKernel(Control ctrl ,cLabel label , IList<IGraphic> graphics)
+        public DrawingKernel(Control ctrl ,cLabel label , IList<IGraphic> graphics , IEventBroker eventBroker)
         {
             _ctrl = ctrl;
             _label = label;
             _graphics = graphics;
+            _eventBroker = eventBroker;
         }
 
 
@@ -29,9 +33,14 @@ namespace LabelDesigner.Kernels
         public IKernel Start()
         {
             _ctrl.Paint += _ctrl_Paint;
+            _eventBroker.RoundedTextBox_Request += _eventBroker_RoundedTextBox_Request;
             return this;
         }
-
+        private RoundedTextBox _roundedTextBox;
+        private void _eventBroker_RoundedTextBox_Request(object? sender, RoundedTextBox e)
+        {
+            _roundedTextBox = e;
+        }
 
         public IKernel Stop()
         {
@@ -48,6 +57,11 @@ namespace LabelDesigner.Kernels
             g.TranslateTransform(PanAndZoomManager.FocusPoint.X, PanAndZoomManager.FocusPoint.Y);
             _label.DrawRect(g);
             _graphics.ForEach(graph => graph.Draw(e.Graphics));
+            if (_ctrl.Controls.Contains(_roundedTextBox))
+            {
+                var _point = new Point((int)((_roundedTextBox!.Location.X + 15 - PanAndZoomManager.FocusPoint.X * PanAndZoomManager.Zoom) / PanAndZoomManager.Zoom), (int)((_roundedTextBox!.Location.Y + 15 - PanAndZoomManager.FocusPoint.Y * PanAndZoomManager.Zoom) / PanAndZoomManager.Zoom));
+                ShadowRectangle.Do(g, _point, PanAndZoomManager.Zoom, _roundedTextBox.Size.Width, _roundedTextBox.Size.Height);
+            }
             SelecterRectangle.Draw(g);
         }
     }

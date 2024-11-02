@@ -1,10 +1,5 @@
 ﻿using LabelDesigner.Entities;
-using System;
-using System.Collections.Generic;
 using System.Drawing.Drawing2D;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace LabelDesigner.Components
 {
@@ -12,7 +7,7 @@ namespace LabelDesigner.Components
     {
         private TextBox textBox;
 
-        public RoundedTextBox(IText itext, Size? size = null , int Scale = 1)
+        public RoundedTextBox(ITextField itext, Size? size = null , int Scale = 1)
         {
             if (itext == null) { throw new ArgumentNullException("Text Component Null"); }
             this.DoubleBuffered = true;
@@ -39,15 +34,14 @@ namespace LabelDesigner.Components
 
 
             textBox.TextChanged += TextBox_TextChanged;
-            Itext = itext;
+            TextField = itext;
         }
 
         private void TextBox_TextChanged(object? sender, EventArgs e)
        {
             this.Width = (int)(textBox.Text.Length * 4) < 40 ? 40 : (int)(textBox.Text.Length * 4) + 80;
             textBox.Width = this.Width - 20;
-            Itext.Text = textBox.Text;
-            Itext.UpdateSize();
+            TextField.Text = textBox.Text;
             Parent?.Invalidate();
             Refresh();
         }
@@ -96,6 +90,6 @@ namespace LabelDesigner.Components
             get => textBox.Multiline;
             set => textBox.Multiline = value;
         }
-        private IText Itext { get; }
+        private ITextField TextField { get; }
     }
 }

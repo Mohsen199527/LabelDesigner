@@ -15,6 +15,7 @@
 
         public void Draw()
         {
+            graphic.DrawEllipse(new Pen(new SolidBrush(Color.Red)), Rect);
             graphic.FillEllipse(Brush, Rect);
         }
 

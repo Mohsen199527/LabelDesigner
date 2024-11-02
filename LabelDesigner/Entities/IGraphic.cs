@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace LabelDesigner.Entities
+﻿namespace LabelDesigner.Entities
 {
     public interface IGraphic
     { 
@@ -20,14 +14,16 @@ namespace LabelDesigner.Entities
         Anchor Anchor { get; set; }
         RectangleF Boundry { get; }
         Mode Mode { get; set; }
+        DrawingMode DrawingMode { get; set; }
         SelectMode SelectMode { get; set; }
-
+        public int X { get; set; }
+        public int Y { get; set; }
 
         event EventHandler ItemSelected;
         event EventHandler ItemDeselected;
         event EventHandler<Anchor> CursorChangeRequested;
         abstract IGraphic GetInstance(PointF point);
-        IGraphic BindEvent(EventHandler<PointF> handler) {return this;}
+        IGraphic BindEvent(EventHandler<PointF> handler) { return this; }
     }
 
     public enum Anchor 
@@ -56,10 +52,23 @@ namespace LabelDesigner.Entities
         Rotate = 4,
     }
 
+    public enum DrawingMode
+    {
+        Solid = 1,
+        Fill = 2,
+    }
+
     public enum SelectMode
     {
         Single = 1,
         Grouping = 2,
+    }
+
+    public interface IRotate
+    {
+        PointF OffsetWithRotate { get; set; }
+        public float RotateDegree { get; set; }
+        IRectangle Rotate(PointF p);
     }
 
 }

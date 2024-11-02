@@ -1,4 +1,5 @@
-﻿using DevExpress.Utils.Extensions;
+﻿using DevExpress.DirectX.Common.Direct2D;
+using DevExpress.Utils.Extensions;
 using LabelDesigner.Entities;
 using System.Drawing.Drawing2D;
 
@@ -44,7 +45,7 @@ namespace LabelDesigner.GraphicManager
                 RectangleF _rect = getRectanlge();
                 graphics.ForEach(graph =>
                 {
-                    if (_rect.IntersectsWith(graph.Boundry))
+                    if (_rect.Cross(graph))
                     {
                         graph.IsSelected = true;
                         graph.UnderGrouping = true;
@@ -57,6 +58,20 @@ namespace LabelDesigner.GraphicManager
                         graph.SelectMode = SelectMode.Single;
                     }
                 });
+            }
+        }
+    }
+
+    public static class RectangleFExtension
+    {
+        public static bool Cross(this RectangleF rect , IGraphic graphic) 
+        {
+            if (graphic.DrawingMode == DrawingMode.Solid)
+            {
+                return rect.IntersectsWith(graphic.Boundry) && !(rect.X > graphic.Boundry.X && (rect.X + rect.Width) < (graphic.Boundry.X + graphic.Boundry.Width));
+            }
+            else { 
+               return rect.IntersectsWith(graphic.Boundry); 
             }
         }
     }
