@@ -1,33 +1,48 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using LabelDesigner.Components;
+using System.Diagnostics;
 
 namespace LabelDesigner.Kernels
 {
-    public class ScrollGraphicKernel(Control ctrl, IEventBroker eventBroker) : IKernel
+    public class ScrollGraphicKernel(Control? ctrl, IEventBroker eventBroker) : IKernel
     {
-        public Control _ctrl { get; } = ctrl;
+        public Control? _ctrl { get; } = ctrl;
         public IEventBroker _eventBroker { get; } = eventBroker;
 
         public IKernel Initialize()
-        { return this; }
+        { 
+            return this; 
+        }
+
+        public IKernel Execution(object e)
+        {
+            return this;
+        }
 
         public IKernel Start()
         {
-            _ctrl.MouseWheel += _ctrl_MouseWheel;
+            if(_ctrl is not null)
+            {
+                _ctrl.MouseWheel += _ctrl_MouseWheel;
+            }
             return this;
         }
 
         private void _ctrl_MouseWheel(object? sender, MouseEventArgs e)
         {
-            _ctrl.Controls.Clear();
+            if(_ctrl?.Controls.Count > 0)
+            {
+                _ctrl?.Controls.OfType<RoundedTextBox>().FirstOrDefault()?.Dispose();
+                _ctrl?.Controls.OfType<RoundedTextBox>().ToList().Clear();
+                GC.Collect();
+            }
         }
 
         public IKernel Stop()
         {
-            _ctrl.MouseWheel -= _ctrl_MouseWheel;
+            if (_ctrl is not null)
+            {
+                _ctrl.MouseWheel -= _ctrl_MouseWheel;
+            }
             return this;
         }
     }

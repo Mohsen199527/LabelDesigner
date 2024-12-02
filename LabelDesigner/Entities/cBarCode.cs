@@ -31,7 +31,7 @@ namespace LabelDesigner.Entities
         private int _x;
         private int _y;
         private string? _barcodeText;
-        private Symbol _symbolog = SelectedBarcodeType.Symbol;
+        private Symbol _symbolog = SelectedBarcodeSettings.Symbol;
         private float _barcodeTextYSpace;
         private float _fontSize = 18f;
         private string? _fontFamily = "Tahoma";
@@ -212,7 +212,7 @@ namespace LabelDesigner.Entities
                 if (_symbolog != value)
                 {
                     _symbolog = value;
-                    BarCodeImage = BarCodeGenerator.GetImage(symbol: _symbolog, Text);
+                    BarCodeImage = BarCodeGenerator.GetImage(symbol: Symbolog, Text: Text, ModelSize: ModelSize);
                     OnPropertyChanged(nameof(Symbolog));
                 }
             }
@@ -349,7 +349,7 @@ namespace LabelDesigner.Entities
                 if (_text != value)
                 {
                     _text = value;
-                    BarCodeImage = BarCodeGenerator.GetImage(symbol: Symbolog, value);
+                    BarCodeImage = BarCodeGenerator.GetImage(symbol: Symbolog,Text: value , ModelSize: ModelSize);
                     OnPropertyChanged(nameof(Text));
                 }
             }
@@ -371,9 +371,24 @@ namespace LabelDesigner.Entities
             }
         }
 
+        private int _modelSize = SelectedBarcodeSettings.ModelSize;
+        public int ModelSize
+        {
+            get => _modelSize;
+            set
+            {
+                if (_modelSize != value)
+                {
+                    _modelSize = value;
+                    BarCodeImage = BarCodeGenerator.GetImage(symbol: Symbolog, Text : Text, ModelSize: ModelSize);
+                    OnPropertyChanged(nameof(ModelSize));
+                }
+            }
+        }
+
         public event EventHandler? ItemSelected;
         public event EventHandler? ItemDeselected;
-        public event EventHandler<Anchor>? CursorChangeRequested;
+        public event EventHandler<CursorChangeRequestedArgs>? CursorChangeRequested;
         public event PropertyChangedEventHandler? PropertyChanged;
         public event EventHandler<PointF>? TextChangeEventHandler;
 
@@ -390,18 +405,23 @@ namespace LabelDesigner.Entities
                 if (Handles.LastOrDefault(n => n.Rect.IsEntered(LeftTopPoint, (float)RotateDegree, p)) is Handle hndl)
                 {
                     if (hndl.Anchor == Anchor.LeftTop)
-                    {Mode = Mode.Rotate;}
+                    {
+                        Mode = Mode.Rotate;
+                    }
                     else
-                    {this.Mode = Mode.Resize;}
+                    {
+                        this.Mode = Mode.Resize;
+                    }
                     Anchor = hndl.Anchor;
-                    CursorChangeRequested?.Invoke(this, Anchor);
                 }
                 else
                 {
                     this.Mode = Mode.Move;
+                    Anchor = Anchor.None;
                 }
+                CursorChangeRequested?.Invoke(this, new CursorChangeRequestedArgs(Anchor , Mode));
             }
-            Debug.WriteLine($"selected barcode : {IsSelected}");
+            if (!IsSelected) { CursorChangeRequested?.Invoke(this, new CursorChangeRequestedArgs(Anchor.None, Mode.None)); }
             return IsSelected;
         }
 
@@ -677,13 +697,13 @@ namespace LabelDesigner.Entities
             return bitmap;
         }
         private static int _index = 0;
-        public static Bitmap GetImage(Symbol symbol, string? Text)
+        public static Bitmap GetImage(Symbol symbol, string? Text ,int ModelSize)
         {
             _index++;
             BarCodeControl _brc = new BarCodeControl();
             _brc.BackColor = Color.White;
-            _brc.Module = 2;
-            _brc.Height = 100;
+            _brc.Module = ModelSize;
+            _brc.Height = (int)(100*(int)_brc.Module*.4);
             _brc.Width = 250 * (int)_brc.Module;
             switch (symbol)
             {

@@ -1,39 +1,46 @@
 ﻿using DevExpress.Mvvm.Native;
+using DevExpress.Utils.Extensions;
 using LabelDesigner.Entities;
+using System.Diagnostics;
 
 namespace LabelDesigner.Kernels
 {
-    public class DeleteGraphicKernel(Control ctrl , IList<IGraphic> graphics) : IKernel
+    public class DeleteGraphicKernel(Control? ctrl , IList<IGraphic> graphics) : IKernel
     {
         public Control _ctrl { get; } = ctrl;
         public IList<IGraphic> _graphics { get; } = graphics;
+        private bool _canExcute = false;
 
         public IKernel Initialize()
         {
             return this;
         }
 
-        public IKernel Start()
+        public IKernel Execution(object e)
         {
-            _ctrl.KeyDown += _ctrl_KeyDown;
-            return this;
-        }
-
-        private void _ctrl_KeyDown(object? sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Delete)
+            if (_canExcute)
             {
-                _graphics.Where(n => n.IsSelected).ToList().ForEach(graph =>
+                if((Keys)e == Keys.Delete)
+                {
+                    _graphics.Where(n => n.IsSelected).ToList().ForEach(graph =>
                     {
                         _graphics.Remove(graph);
                     });
-            _ctrl.Invalidate();
+                    _ctrl.Invalidate();
+                }
             }
+            return this;
+        }
+
+        public IKernel Start()
+        {
+            _canExcute = true;        
+            return this;
         }
 
         public IKernel Stop()
         {
-            _ctrl.KeyDown -= _ctrl_KeyDown;
+            _canExcute = false;
             return this;
         }
     }

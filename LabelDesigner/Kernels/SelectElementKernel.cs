@@ -4,9 +4,9 @@ using LabelDesigner.GraphicManager;
 
 namespace LabelDesigner.Kernels
 {
-    public class SelectElementKernel(Control ctrl, IList<IGraphic> graphics , IEventBroker eventBroker) : IKernel , IDrawSelecterNotify
+    public class SelectElementKernel(Control? ctrl, IList<IGraphic> graphics , IEventBroker eventBroker) : IKernel , IDrawSelecterNotify
     {
-        public Control _ctrl { get; } = ctrl;
+        public Control? _ctrl { get; } = ctrl;
         public IList<IGraphic> _graphics { get; } = graphics;
         public IEventBroker _eventBroker { get; } = eventBroker;
 
@@ -17,9 +17,17 @@ namespace LabelDesigner.Kernels
             return this;
         }
 
+        public IKernel Execution(object e)
+        {
+            return this;
+        }
+
         public IKernel Start()
         {
-            _ctrl.MouseDown += _ctrl_MouseDown;
+            if (_ctrl is not null)
+            {
+                _ctrl.MouseDown += _ctrl_MouseDown;
+            }
             return this;
         }
 
@@ -42,16 +50,19 @@ namespace LabelDesigner.Kernels
                 foreach (ITextField itxt in _graphics.Where(n => n.Contains(mousePositionAffected)).OfType<ITextField>())
                 {
                     itxt.IsDoubleClickOn(mousePositionAffected);
-                    _ctrl.Invalidate();
+                    _ctrl?.Invalidate();
                 }
             }
             _eventBroker.InvokeSelectionSetting();
-            _ctrl.Invalidate();
+            _ctrl?.Invalidate();
         }
 
         public IKernel Stop()
         {
-            _ctrl.MouseDown -= _ctrl_MouseDown;
+            if(_ctrl is not null)
+            {
+                _ctrl.MouseDown -= _ctrl_MouseDown;
+            }
             return this;
         }
 
@@ -67,7 +78,6 @@ namespace LabelDesigner.Kernels
                 }
                 graph.SelectMode = SelectMode.Single;
             });
-            //_eventBroker.InvokeSelectionSetting();
             DrawSelecterRequested?.Invoke(this,new DrawSelecterRequestedArgs(drawSelecter, mousePosition));
         }
 

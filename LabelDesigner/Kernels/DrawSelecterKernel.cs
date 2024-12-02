@@ -3,9 +3,9 @@ using LabelDesigner.GraphicManager;
 
 namespace LabelDesigner.Kernels
 {
-    public class DrawSelecterKernel(Control ctrl, IList<Entities.IGraphic> graphics , IDrawSelecterNotify drawSelecterNotify) : IKernel
+    public class DrawSelecterKernel(Control? ctrl, IList<Entities.IGraphic> graphics , IDrawSelecterNotify drawSelecterNotify) : IKernel
     {
-        public Control _ctrl { get; } = ctrl;
+        public Control? _ctrl { get; } = ctrl;
         public IList<IGraphic> _graphics { get; } = graphics;
         public IDrawSelecterNotify _drawSelecterNotify { get; } = drawSelecterNotify;
 
@@ -14,9 +14,17 @@ namespace LabelDesigner.Kernels
             return this;
         }
 
+        public IKernel Execution(object e)
+        {
+            return this;
+        }
+
         public IKernel Start()
         {
-            _ctrl.MouseMove += _ctrl_MouseMove;
+            if(_ctrl is not null)
+            {
+                _ctrl.MouseMove += _ctrl_MouseMove;
+            }
             _drawSelecterNotify.DrawSelecterRequested += _drawSelecterNotify_DrawSelecterRequested;
             return this;
         }
@@ -36,12 +44,15 @@ namespace LabelDesigner.Kernels
             PointF mousePositionAffected = GraphicCalculation.CalculatePosition(e.Location);
             SelecterRectangle.SetLastPoint(mousePositionAffected);
             SelecterRectangle.Detect(_graphics);
-            _ctrl.Invalidate();
+            _ctrl?.Invalidate();
         }
 
         public IKernel Stop()
         {
-            _ctrl.MouseMove -= _ctrl_MouseMove;
+            if(_ctrl is not null)
+            {
+                _ctrl.MouseMove -= _ctrl_MouseMove;
+            }
             _drawSelecterNotify.DrawSelecterRequested -= _drawSelecterNotify_DrawSelecterRequested;
             return this;
         }

@@ -4,6 +4,7 @@
     {
         Symbol Symbolog { get; set; }
         float BarcodeTextYSpace { get; set; }
+        int ModelSize { get; set; }
     }
     public enum Symbol
     {

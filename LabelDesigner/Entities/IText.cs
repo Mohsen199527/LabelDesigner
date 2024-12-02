@@ -10,9 +10,6 @@ namespace LabelDesigner.Entities
     {
         bool IsSingleLine { get; }
         LineModes LineMode { get; set; }
-        void UpdateSize();
-
-
     }
     public enum LineModes
     {

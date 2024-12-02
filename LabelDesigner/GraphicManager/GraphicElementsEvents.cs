@@ -18,9 +18,9 @@ namespace LabelDesigner.GraphicManager
             graphic.CursorChangeRequested += Graphic_CursorChangeRequested;
         }
 
-        private void Graphic_CursorChangeRequested(object? sender, Anchor e)
+        private void Graphic_CursorChangeRequested(object? sender, CursorChangeRequestedArgs e)
         {
-            switch (e)
+            switch (e.Anchor)
             {
                 case Entities.Anchor.LeftTop:
                     _ctrl.Cursor = Cursors.PanNW;

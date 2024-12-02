@@ -4,9 +4,9 @@ using LabelDesigner.GraphicManager;
 
 namespace LabelDesigner.Kernels
 {
-    internal class MoveElementKernel(Control ctrl, IList<Entities.IGraphic> graphics) : IKernel
+    internal class MoveElementKernel(Control? ctrl, IList<Entities.IGraphic> graphics) : IKernel
     {
-        public Control _ctrl { get; } = ctrl;
+        public Control? _ctrl { get; } = ctrl;
         public IList<IGraphic> _graphics { get; } = graphics;
 
         public IKernel Initialize()
@@ -14,9 +14,17 @@ namespace LabelDesigner.Kernels
             return this;
         }
 
+        public IKernel Execution(object e)
+        {
+            return this;
+        }
+
         public IKernel Start()
         {
-            _ctrl.MouseMove += _ctrl_MouseMove;
+            if(_ctrl is not null)
+            {
+                _ctrl.MouseMove += _ctrl_MouseMove;
+            }
             return this;
         }
 
@@ -25,12 +33,15 @@ namespace LabelDesigner.Kernels
             PointF mousePositionAffected = GraphicCalculation.CalculatePosition(e.Location);
             ProcessGraphicsUnderGrouping(SelectMode.Grouping, mousePositionAffected);
             ProcessGraphics(SelectMode.Single, mousePositionAffected);
-            _ctrl.Invalidate();
+            _ctrl?.Invalidate();
         }
 
         public IKernel Stop()
         {
-            _ctrl.MouseMove -= _ctrl_MouseMove;
+            if(_ctrl is not null)
+            {
+                _ctrl.MouseMove -= _ctrl_MouseMove;
+            }
             return this;
         }
 

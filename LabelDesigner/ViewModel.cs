@@ -7,23 +7,43 @@ namespace LabelDesigner
 {
     public class ViewModel 
     {
-        private List<Entities.IGraphic> _graphicList = new List<Entities.IGraphic>();
+        private List<IGraphic> _graphicList = new List<IGraphic>();
         private cLabel _clabel = cLabel.GetInstance();
         public EventBroker EventBroker { get; } 
+
         public UITextModel UITextModel { get; }
         public UIPrinterModel UIPrinterModel { get; }
         public UICommandsModel UICommandsModel { get; }
         public UIZoomPanModel UIZoomPanModel { get; }
         public UIShapeModel UIShapeModel { get; }
         public UIBarcodeModel UIBarcodeModel { get; }
-        public Control _ctrl { get; }
-        public Form _form { get; }
+
+        public Control? _ctrl { get; }
+        public Form? _form { get; }
+
+        private IKernel? _drawingKernel;
+        private IKernel? _drawGraphicKernel;
+        private IKernel? _selectElementKernel;
+        private IKernel? _deleteGraphicKernel;
+        private IKernel? _directionalKeyKernel;
+        private IKernel? _moveBordKernel;
+        private IKernel? _zoomAndPanKernel;
+        private IKernel? _mouseReleaseKernel;
+        private IKernel? _moveElementKernel;
+        private IKernel? _drawSelecterKernel;
+        private IKernel? _scrollGraphicKernel;
+        private IKernel? _cancelDrawKernel;
         public IList<IKernel>? _kernels { get; private set; }
 
-        public ViewModel(Control ctrl , Form form)
+
+        public Action<Keys>? DeleteAction { get; private set; }
+        public Action<Keys>? DirectionalAction { get; private set; }
+        public Action<Keys>? CancelDrawAction { get; private set; }
+
+        public ViewModel(Control? ctrl , Form? form)
         {
-            _ctrl = ctrl;
             _form = form;
+            _ctrl = ctrl;
             EventBroker = new EventBroker(_graphicList);
             UIPrinterModel = new UIPrinterModel();
             UITextModel = new UITextModel(EventBroker);
@@ -33,36 +53,87 @@ namespace LabelDesigner
             UIBarcodeModel = new UIBarcodeModel(EventBroker);
             InitMicroKernels();
             StartKernels();
-            _clabel.BordWidth = _ctrl.Width;
-            _clabel.BordHeight = _ctrl.Height;
+            _clabel.BordWidth = _ctrl?.Width??100;
+            _clabel.BordHeight = _ctrl?.Height??100;
+            InitActions();
+        }
+
+        private void InitActions()
+        {
+            DeleteAction = (e) => _deleteGraphicKernel?.Execution(e);
+            DirectionalAction = (e) => _directionalKeyKernel?.Execution(e);
+            CancelDrawAction = (e) => _cancelDrawKernel?.Execution(e);
         }
 
         public void InitMicroKernels()
         {
-            var _drawingKernel = new DrawingKernel(ctrl: _ctrl,
-                                                   label: _clabel,
-                                                   graphics: _graphicList,
-                                                   eventBroker:EventBroker);
-            var _drawGraphicKernel = new DrawGraphicKernel(ctrl: _ctrl,
-                                                           notifier: UICommandsModel,
-                                                           graphics: _graphicList ,
-                                                           eventBroker:EventBroker);
-            var _selectElementKernel = new SelectElementKernel(ctrl: _ctrl,
-                                                               graphics: _graphicList ,
-                                                               eventBroker: EventBroker);
-            _kernels = new List<IKernel>(); 
-            _kernels?.Add(new DirectionalKeyKernel(frm: _form, ctrl: _ctrl));
-            _kernels?.Add(new MoveBordKernel(ctrl:_ctrl));
-            _kernels?.Add(new ZoomAndPanKernel(ctrl: _ctrl));
-            _kernels?.Add(_drawGraphicKernel);
-            _kernels?.Add(_selectElementKernel);
-            _kernels?.Add(new MouseReleaseKernel(ctrl: _ctrl, graphics: _graphicList));
-            _kernels?.Add(new MoveElementKernel(ctrl: _ctrl, graphics: _graphicList));
-            _kernels?.Add(new DrawSelecterKernel(ctrl: _ctrl, graphics: _graphicList , drawSelecterNotify: (IDrawSelecterNotify)_selectElementKernel));
-            _kernels?.Add(_drawingKernel);
-            _kernels?.Add(new DeleteGraphicKernel(ctrl: _form, graphics: _graphicList));
-            _kernels?.Add(new ScrollGraphicKernel(ctrl: _ctrl,
-                                                  eventBroker: EventBroker));
+            _drawingKernel = new DrawingKernel(ctrl: _ctrl,
+                                     label: _clabel,
+                                     graphics: _graphicList,
+                                     eventBroker: EventBroker)
+                                     .Initialize();
+
+            _drawGraphicKernel = new DrawGraphicKernel(ctrl: _ctrl,
+                                                       notifier: UICommandsModel,
+                                                       graphics: _graphicList,
+                                                       eventBroker: EventBroker)
+                                                       .Initialize();
+
+            _selectElementKernel = new SelectElementKernel(ctrl: _ctrl,
+                                                           graphics: _graphicList,
+                                                           eventBroker: EventBroker)
+                                                           .Initialize();
+
+            _deleteGraphicKernel = new DeleteGraphicKernel(ctrl: _form,
+                                                           graphics: _graphicList)
+                                                           .Initialize();
+
+            _directionalKeyKernel = new DirectionalKeyKernel(ctrl: _ctrl)
+                                                             .Initialize();
+
+            _mouseReleaseKernel = new MouseReleaseKernel(ctrl: _ctrl,
+                                                         graphics: _graphicList)
+                                                         .Initialize();
+
+            _moveElementKernel = new MoveElementKernel(ctrl: _ctrl,
+                                                       graphics: _graphicList)
+                                                       .Initialize();
+
+            _drawSelecterKernel = new DrawSelecterKernel(ctrl: _ctrl,
+                                                         graphics: _graphicList,
+                                                         drawSelecterNotify: (IDrawSelecterNotify)_selectElementKernel)
+                                                         .Initialize();
+
+            _scrollGraphicKernel = new ScrollGraphicKernel(ctrl: _ctrl,
+                                                           eventBroker: EventBroker)
+                                                           .Initialize();
+
+            _moveBordKernel = new MoveBordKernel(ctrl: _ctrl)
+                                                 .Initialize();
+
+            _zoomAndPanKernel = new ZoomAndPanKernel(ctrl: _ctrl)
+                                                     .Initialize();
+
+            _cancelDrawKernel = new CancelDrawKernel(ctrl: _ctrl,
+                                                     eventBroker: EventBroker)
+                                                     .Initialize();
+
+            _kernels = new List<IKernel>
+            {
+                _directionalKeyKernel,
+                _moveBordKernel,
+                _zoomAndPanKernel,
+                _drawGraphicKernel,
+                _selectElementKernel,
+                _mouseReleaseKernel,
+                _moveElementKernel,
+                _drawSelecterKernel,
+                _drawingKernel,
+                _deleteGraphicKernel,
+                _scrollGraphicKernel,
+                _cancelDrawKernel
+            };
+
         }
 
         public void StartKernels()
@@ -103,6 +174,7 @@ namespace LabelDesigner
     {
         event EventHandler<DrawSelecterRequestedArgs> DrawSelecterRequested;
     }
+
     public record DrawSelecterRequestedArgs(DrawSelecter DrawSelecter , PointF MouseLocation);
     public enum DrawSelecter
     {
@@ -119,8 +191,10 @@ namespace LabelDesigner
         event EventHandler? RectangleGraphics_Selected;
         event EventHandler? GraphicPosition_Selected;
         event EventHandler? BarcodeGraphic_Selected;
+        public event EventHandler? CancelDraw_Request;
         event EventHandler<RoundedTextBox>? RoundedTextBox_Request;
         void RoundedTextBox_Invoking(RoundedTextBox roundedTextBox);
+        void CancelDrawRequest_Invoking();
         void InvokeSelectionSetting();
     }
 
@@ -136,6 +210,7 @@ namespace LabelDesigner
         public event EventHandler? LineGraphics_Selected;
         public event EventHandler? RectangleGraphics_Selected;
         public event EventHandler? GraphicPosition_Selected;
+        public event EventHandler? CancelDraw_Request;
         public event EventHandler<RoundedTextBox>? RoundedTextBox_Request;
 
         public void InvokeSelectionSetting()
@@ -176,13 +251,14 @@ namespace LabelDesigner
             else
             {
                 TextGraphic_Selected?.Invoke(cText.Empty, false);
+                BarcodeGraphic_Selected?.Invoke(cBarCode.Empty, EventArgs.Empty);
             }
         }
 
-        public void RoundedTextBox_Invoking(RoundedTextBox roundedTextBox)
-        {
-            this.RoundedTextBox_Request?.Invoke(new object() , roundedTextBox);
-        }
+        public void RoundedTextBox_Invoking(RoundedTextBox roundedTextBox) =>
+                this.RoundedTextBox_Request?.Invoke(new object() , roundedTextBox);
+        public void CancelDrawRequest_Invoking() => 
+                this.CancelDraw_Request?.Invoke(new object(), EventArgs.Empty);
 
     }
 
@@ -190,6 +266,11 @@ namespace LabelDesigner
     {
         public Image? BarcodeImage { get; set; } = barcodeImage;
         public string? typename { get; set; } = typeName;
+    }
+
+    public class EmptyObject
+    {
+        public static EmptyObject Empty = new EmptyObject();
     }
 
 }

@@ -1,5 +1,4 @@
-﻿using DevExpress.Dialogs.Core.Filtering;
-using LabelDesigner.Entities;
+﻿using LabelDesigner.Entities;
 using System.ComponentModel;
 using System.Diagnostics;
 namespace LabelDesigner.UI_Models
@@ -24,6 +23,7 @@ namespace LabelDesigner.UI_Models
         private bool _rightAlignment;
         private bool _centerAlignment;
         private bool _justifyAlignment;
+        private StringAlignment _stringAlignment;
 
         private bool _fontSetting;
         //private cText _txt = new cText();
@@ -39,19 +39,34 @@ namespace LabelDesigner.UI_Models
         {
             _eventBroker!.TextGraphic_Selected += (s, e) =>
             {
-                var _s = (cText?)s ?? null;
+                var _s = (IText?)s ?? null;
                 this.DataBindings.Clear();
                 if (_s is not null)
                 {
                     var _txt = _s;
+                    UpdateAlignmentBasedOnSelectedElement(_txt.StringAlignment);
                     this.DataBindings.Add(nameof(this.FontFamily), _txt, nameof(_txt.FontFamily), true, DataSourceUpdateMode.OnPropertyChanged);
                     this.DataBindings.Add(nameof(this.FontColor), _txt, nameof(_txt.Color), true, DataSourceUpdateMode.OnPropertyChanged);
                     this.DataBindings.Add(nameof(this.FontSize), _txt, nameof(_txt.FontSize), true, DataSourceUpdateMode.OnPropertyChanged);
                     this.DataBindings.Add(nameof(this.FontBold), _txt, nameof(_txt.Bold), true, DataSourceUpdateMode.OnPropertyChanged);
                     this.DataBindings.Add(nameof(this.FontItalic), _txt, nameof(_txt.Italic), true, DataSourceUpdateMode.OnPropertyChanged);
                     this.DataBindings.Add(nameof(this.UnderLine), _txt, nameof(_txt.UnderLine), true, DataSourceUpdateMode.OnPropertyChanged);
+                    this.DataBindings.Add(nameof(this.StringAlignment), _txt, nameof(_txt.StringAlignment), true, DataSourceUpdateMode.OnPropertyChanged);
                 }
             };
+        }
+
+        public StringAlignment StringAlignment 
+        {
+            get => _stringAlignment;
+            set
+            {
+                if (_stringAlignment != value)
+                {
+                    _stringAlignment = value;
+                    OnPropertyChanged(nameof(StringAlignment));
+                }
+            }
         }
 
         public Color FontColor
@@ -75,6 +90,7 @@ namespace LabelDesigner.UI_Models
                 if (_fontBold != value)
                 {
                     _fontBold = value;
+                    Debug.WriteLine($"Font Bold into ViewModel: {_fontBold}"); 
                     OnPropertyChanged(nameof(FontBold));
                 }
             }
@@ -140,6 +156,8 @@ namespace LabelDesigner.UI_Models
                 if (_leftAlignment != value)
                 {
                     _leftAlignment = value;
+                    StringAlignment = StringAlignment.Far;
+                    SelectedTextSettings.StringAlignment = StringAlignment.Far;
                     OnPropertyChanged(nameof(LeftAlignment));
                 }
             }
@@ -153,6 +171,8 @@ namespace LabelDesigner.UI_Models
                 if (_rightAlignment != value)
                 {
                     _rightAlignment = value;
+                    StringAlignment = StringAlignment.Near;
+                    SelectedTextSettings.StringAlignment = StringAlignment.Near;
                     OnPropertyChanged(nameof(RightAlignment));
                 }
             }
@@ -166,6 +186,8 @@ namespace LabelDesigner.UI_Models
                 if (_centerAlignment != value)
                 {
                     _centerAlignment = value;
+                    StringAlignment = StringAlignment.Center;
+                    SelectedTextSettings.StringAlignment = StringAlignment.Center;
                     OnPropertyChanged(nameof(CenterAlignment));
                 }
             }
@@ -196,6 +218,31 @@ namespace LabelDesigner.UI_Models
                 }
             }
         }
+
+
+        private void UpdateAlignmentBasedOnSelectedElement(StringAlignment stringAlignment)
+        {
+            switch (stringAlignment)
+            {
+                case StringAlignment.Near:
+                    RightAlignment = true;
+                    LeftAlignment = false;
+                    CenterAlignment = false;
+                    break;
+                case StringAlignment.Center:
+                    RightAlignment = false;
+                    LeftAlignment = false;
+                    CenterAlignment = true;
+                    break;
+                case StringAlignment.Far:
+                    RightAlignment = false;
+                    LeftAlignment = true;
+                    CenterAlignment = false;
+                    break;
+                default:
+                    break;
+            }
+        } 
 
         private ControlBindingsCollection _dataBindings;
         public ControlBindingsCollection DataBindings => _dataBindings;
@@ -234,6 +281,12 @@ namespace LabelDesigner.UI_Models
         {
             _isDisposed = true;
         }
+    }
+    public class SelectedTextSettings
+    {
+        public static Symbol Symbol { get; set; } = Symbol.EAN128;
+        public static int ModelSize { get; set; } = 1;
+        public static StringAlignment StringAlignment { get; set; } = StringAlignment.Near;
     }
 
 }

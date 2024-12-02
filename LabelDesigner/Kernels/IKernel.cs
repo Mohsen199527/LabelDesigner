@@ -11,5 +11,6 @@ namespace LabelDesigner.Kernels
         IKernel Initialize();
         IKernel Start();
         IKernel Stop();
+        IKernel Execution(object e);
     }
 }

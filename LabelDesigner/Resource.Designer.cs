@@ -79,5 +79,15 @@ namespace LabelDesigner {
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        public static byte[] Rotate_cur {
+            get {
+                object obj = ResourceManager.GetObject("Rotate_cur", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
     }
 }

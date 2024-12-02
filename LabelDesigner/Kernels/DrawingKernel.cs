@@ -1,4 +1,5 @@
 ﻿using DevExpress.Data.Helpers;
+using DevExpress.Utils.DirectXPaint;
 using DevExpress.Utils.Extensions;
 using LabelDesigner.Components;
 using LabelDesigner.Entities;
@@ -9,13 +10,13 @@ namespace LabelDesigner.Kernels
 {
     public class DrawingKernel : IKernel
     {
-        private cLabel _label { get; }
+        private cLabel? _label { get; }
         private IList<IGraphic> _graphics { get; }
         public IEventBroker _eventBroker { get; }
-        private Control _ctrl { get; }
+        private Control? _ctrl { get; }
 
 
-        public DrawingKernel(Control ctrl ,cLabel label , IList<IGraphic> graphics , IEventBroker eventBroker)
+        public DrawingKernel(Control? ctrl ,cLabel? label , IList<IGraphic> graphics , IEventBroker eventBroker)
         {
             _ctrl = ctrl;
             _label = label;
@@ -23,20 +24,22 @@ namespace LabelDesigner.Kernels
             _eventBroker = eventBroker;
         }
 
-
         public IKernel Initialize()
         {
             return this;
         }
 
-
         public IKernel Start()
         {
-            _ctrl.Paint += _ctrl_Paint;
+
+            if (_ctrl is not null)
+            {
+                _ctrl.Paint += _ctrl_Paint;
+            }
             _eventBroker.RoundedTextBox_Request += _eventBroker_RoundedTextBox_Request;
             return this;
         }
-        private RoundedTextBox _roundedTextBox;
+        private RoundedTextBox? _roundedTextBox;
         private void _eventBroker_RoundedTextBox_Request(object? sender, RoundedTextBox e)
         {
             _roundedTextBox = e;
@@ -44,7 +47,10 @@ namespace LabelDesigner.Kernels
 
         public IKernel Stop()
         {
-            _ctrl.Paint -= _ctrl_Paint;
+            if(_ctrl is not null)
+            {
+                _ctrl.Paint -= _ctrl_Paint;
+            }
             return this;
         }
 
@@ -55,14 +61,19 @@ namespace LabelDesigner.Kernels
             GraphicMode.SetGraphicMode(GraphicMode.Quality.High, g);
             g.ScaleTransform(PanAndZoomManager.Zoom, PanAndZoomManager.Zoom);
             g.TranslateTransform(PanAndZoomManager.FocusPoint.X, PanAndZoomManager.FocusPoint.Y);
-            _label.DrawRect(g);
+            _label?.DrawRect(g);
             _graphics.ForEach(graph => graph.Draw(e.Graphics));
-            if (_ctrl.Controls.Contains(_roundedTextBox))
+            if (_ctrl?.Controls.Contains(_roundedTextBox) ?? false)
             {
                 var _point = new Point((int)((_roundedTextBox!.Location.X + 15 - PanAndZoomManager.FocusPoint.X * PanAndZoomManager.Zoom) / PanAndZoomManager.Zoom), (int)((_roundedTextBox!.Location.Y + 15 - PanAndZoomManager.FocusPoint.Y * PanAndZoomManager.Zoom) / PanAndZoomManager.Zoom));
                 ShadowRectangle.Do(g, _point, PanAndZoomManager.Zoom, _roundedTextBox.Size.Width, _roundedTextBox.Size.Height);
             }
             SelecterRectangle.Draw(g);
+        }
+
+        public IKernel Execution(object e)
+        {
+            return this;
         }
     }
 }

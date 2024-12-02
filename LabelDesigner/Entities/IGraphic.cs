@@ -21,7 +21,7 @@
 
         event EventHandler ItemSelected;
         event EventHandler ItemDeselected;
-        event EventHandler<Anchor> CursorChangeRequested;
+        event EventHandler<CursorChangeRequestedArgs> CursorChangeRequested;
         abstract IGraphic GetInstance(PointF point);
         IGraphic BindEvent(EventHandler<PointF> handler) { return this; }
     }
@@ -64,11 +64,6 @@
         Grouping = 2,
     }
 
-    public interface IRotate
-    {
-        PointF OffsetWithRotate { get; set; }
-        public float RotateDegree { get; set; }
-        IRectangle Rotate(PointF p);
-    }
+    public record CursorChangeRequestedArgs(Anchor Anchor , Mode Mode);
 
 }

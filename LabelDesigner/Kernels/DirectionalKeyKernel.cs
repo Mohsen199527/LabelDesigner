@@ -7,10 +7,11 @@ using System.Threading.Tasks;
 
 namespace LabelDesigner.Kernels
 {
-    public class DirectionalKeyKernel(Control ctrl , Control frm) : IKernel
+    public class DirectionalKeyKernel(Control? ctrl , Control? frm = null) : IKernel
     {
-        public Control _ctrl { get; } = ctrl;
-        public Control _frm { get; } = frm;
+        public Control? _ctrl { get; } = ctrl;
+        public Control? _frm { get; } = frm;
+        private bool _canExecute = false;
 
         public IKernel Initialize()
         {
@@ -19,36 +20,41 @@ namespace LabelDesigner.Kernels
 
         public IKernel Start()
         {
-            _frm.KeyDown += _frm_KeyDown;
+            _canExecute = true;
             return this;
         }
 
-        private void _frm_KeyDown(object? sender, KeyEventArgs e)
+        public IKernel Execution(object e)
         {
-            switch (e.KeyCode)
+            if (_canExecute)
             {
-                case Keys.Left:
-                    GraphicKeyboard.Left();
-                    break;
-                case Keys.Right:
-                    GraphicKeyboard.Right();
-                    break;
-                case Keys.Up:
-                    GraphicKeyboard.Up();
-                    break;
-                case Keys.Down:
-                    GraphicKeyboard.Down();
-                    break;
-                default:
-                    break;
+                switch ((Keys)e)
+                {
+                    case Keys.Left:
+                        GraphicKeyboard.Left();
+                        break;
+                    case Keys.Right:
+                        GraphicKeyboard.Right();
+                        break;
+                    case Keys.Up:
+                        GraphicKeyboard.Up();
+                        break;
+                    case Keys.Down:
+                        GraphicKeyboard.Down();
+                        break;
+                    default:
+                        break;
+                }
             }
-            _ctrl.Invalidate();
+            _ctrl?.Invalidate();
+            return this;
         }
 
         public IKernel Stop()
         {
-            _frm.KeyDown -= _frm_KeyDown;
+            _canExecute = false;
             return this;
         }
+
     }
 }

@@ -12,7 +12,7 @@ namespace LabelDesigner.Entities
         private bool isSelected;
 
         public event EventHandler? ItemSelected;
-        public event EventHandler<Anchor>? CursorChangeRequested;
+        public event EventHandler<CursorChangeRequestedArgs>? CursorChangeRequested;
         public event EventHandler ItemDeselected;
 
         public PointF StartPoint { get => startPoint; set => startPoint = value; }
@@ -79,13 +79,15 @@ namespace LabelDesigner.Entities
                 {
                     this.Mode = Mode.Resize;
                     Anchor = hndl.Anchor;
-                    CursorChangeRequested?.Invoke(this, Anchor);
                 }
                 else
                 {
                     this.Mode = Mode.Move;
+                    Anchor = Anchor.None;
                 }
+                CursorChangeRequested?.Invoke(this, new CursorChangeRequestedArgs(Anchor , Mode));
             }
+            if (!IsSelected) { CursorChangeRequested?.Invoke(this, new CursorChangeRequestedArgs(Anchor.None, Mode.None)); }
             return isSelected;
         }
 

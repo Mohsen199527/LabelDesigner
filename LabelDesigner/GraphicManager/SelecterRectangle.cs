@@ -2,6 +2,7 @@
 using DevExpress.Utils.Extensions;
 using LabelDesigner.Entities;
 using System.Drawing.Drawing2D;
+using System.Windows.Shapes;
 
 namespace LabelDesigner.GraphicManager
 {
